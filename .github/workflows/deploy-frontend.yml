@@ -1,0 +1,89 @@
+# Builds the Next.js site on GitHub and uploads only the changed files to Namecheap.
+# Runs on every push to main that touches frontend/, or manually from the Actions tab.
+#
+# One-time setup – GitHub repo → Settings → Secrets and variables → Actions:
+#   Secrets:   SSH_PRIVATE_KEY   private key whose public half is authorised in cPanel → SSH Access
+#   Variables: SSH_HOST          server hostname (cPanel → right sidebar "Shared IP Address" or server name)
+#              SSH_USER          greayjqf
+#              SSH_PORT          21098   (Namecheap's SSH port)
+#              APP_DIR           /home/greayjqf/greatwall-frontend
+#              NODE_VENV         /home/greayjqf/nodevenv/greatwall-frontend/24/bin/activate
+#              NEXT_PUBLIC_API_URL  https://api.greatwallaacblocks.com
+#
+# REVALIDATE_SECRET is NOT needed here: it is read at runtime from .env.production on the server,
+# which this workflow never touches.
+
+name: Deploy frontend
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', '.github/workflows/deploy-frontend.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      SSH_TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
+      SSH_CMD: ssh -p ${{ vars.SSH_PORT }} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v4
+        with:
+          path: frontend/.next/cache
+          key: nextjs-${{ hashFiles('frontend/package-lock.json') }}-${{ hashFiles('frontend/src/**') }}
+          restore-keys: nextjs-${{ hashFiles('frontend/package-lock.json') }}-
+
+      - name: Install & build
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+      - name: Upload changed files
+        run: |
+          # Build output: mirror exactly (old chunks removed), never upload the cache
+          rsync -az --delete --exclude 'cache/' -e "$SSH_CMD" .next/ "$SSH_TARGET:${{ vars.APP_DIR }}/.next/"
+          # Static files: only new/changed files are sent; nothing on the server is deleted
+          rsync -az -e "$SSH_CMD" public/ "$SSH_TARGET:${{ vars.APP_DIR }}/public/"
+          rsync -az -e "$SSH_CMD" server.js next.config.mjs package.json package-lock.json "$SSH_TARGET:${{ vars.APP_DIR }}/"
+
+      - name: Install dependencies if they changed, then restart
+        run: |
+          $SSH_CMD "$SSH_TARGET" bash -s <<'EOF'
+          set -e
+          cd "${{ vars.APP_DIR }}"
+          NEW=$(sha1sum package-lock.json | cut -d' ' -f1)
+          OLD=$(cat .deployed-lock 2>/dev/null || true)
+          if [ "$NEW" != "$OLD" ]; then
+            echo "package-lock.json changed → npm install"
+            source "${{ vars.NODE_VENV }}"
+            npm install --no-audit --no-fund
+            echo "$NEW" > .deployed-lock
+          fi
+          mkdir -p tmp && touch tmp/restart.txt   # tells Passenger to restart the app
+          echo "Deployed."
+          EOF

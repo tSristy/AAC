@@ -14,8 +14,33 @@ import {
   IconButton,
 } from "@mui/material";
 
-import Fullscreen from "@mui/icons-material/Fullscreen";
-import FullscreenExit from "@mui/icons-material/FullscreenExit";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+
+// Colours from src/theme/theme.js (primary.main / footer.main) on a dark background
+const GREEN = "#187b3d";
+const GREEN_HOVER = "#13662f";
+const BG = "#1b1f1d";
+
+const labelSx = {
+  color: "#f1f3f2",
+  fontSize: "15px",
+  fontWeight: 500,
+  mb: "10px",
+};
+
+const inputSx = {
+  "& .MuiOutlinedInput-root": {
+    height: "44px",
+    backgroundColor: "#e2e8ee",
+    borderRadius: "4px",
+    color: "#111",
+    "& fieldset": { border: "2px solid transparent" },
+    "&:hover fieldset": { border: "2px solid transparent" },
+    "&.Mui-focused fieldset": { border: `2px solid ${GREEN}` },
+  },
+  "& .MuiInputBase-input": { color: "#111" },
+};
 
 export default function Login() {
   const router = useRouter();
@@ -59,19 +84,15 @@ export default function Login() {
       sx={{
         minHeight: "100vh",
         width: "100%",
-        background: `
-          radial-gradient(
-            circle at 18% 8%,
-            #f0f6f1 0%,
-            #c3dbcd 18%,
-            #70bd91 32%,
-            #84ce94 55%
-          )
-        `,
+        backgroundColor: BG,
+        // soft green glow in the top-left, like the reference's red glow
+        backgroundImage:
+          "radial-gradient(circle at 20% 20%, rgba(24,123,61,0.75) 0%, rgba(24,123,61,0.35) 18%, rgba(24,123,61,0.08) 34%, rgba(24,123,61,0) 45%)",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        padding: 2,
+        p: 2,
+        boxSizing: "border-box",
       }}
     >
       <Paper
@@ -81,186 +102,96 @@ export default function Login() {
         elevation={0}
         sx={{
           width: "100%",
-          maxWidth: 565,
-          minHeight: 400,
-          backgroundColor: "rgba(252, 251, 251, 0.38)",
-          border: "1px solid #5a5a5a",
-          borderRadius: "9px",
+          maxWidth: 616,
+          background:
+            "linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 35%, rgba(255,255,255,0.02) 100%)",
+          backdropFilter: "blur(6px)",
+          border: "1px solid rgba(255,255,255,0.22)",
+          borderRadius: "8px",
           boxShadow: "none",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          padding: "70px 64px 60px",
+          p: { xs: "56px 24px 48px", sm: "88px 70px 70px" },
           boxSizing: "border-box",
         }}
       >
-
-
-{/* box */}
         <Box
-          sx={{
-            width: "100%",
-            textAlign: "center",
-            marginBottom: "10px",
-          }}
-        >
-          <img
-            src="/logo.png"
-            alt="Logo"
-            style={{
-              width: "250px",
-              height: "auto",
-              display: "block",
-              margin: "-30px auto 5px auto",
-            }}
-          />
-        </Box>
+          component="img"
+          src="/logo_white.png"
+          alt="Great Wall AAC Blocks & Panels"
+          sx={{ width: { xs: 200, sm: 240 }, height: "auto", display: "block", mx: "auto", mb: "28px" }}
+        />
 
-        {/* username */}
-        <Box
-          sx={{
-            width: "100%",
-            marginBottom: "18px",
-          }}
-        >
-          <Typography
-            sx={{
-              color: "#2b1919",
-              fontSize: "15px",
-              fontWeight: 600,
-              marginBottom: "8px",
-            }}
-          >
+        <Box sx={{ mb: "22px" }}>
+          <Typography component="label" htmlFor="login-username" sx={{ ...labelSx, display: "block" }}>
             Username
           </Typography>
-
           <TextField
+            id="login-username"
             fullWidth
             variant="outlined"
-            size="small"
             name="username"
             autoComplete="username"
             autoFocus
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            slotProps={{ htmlInput: { "aria-label": "Username" } }}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                height: "40px",
-                backgroundColor: "#e3e9ee",
-                borderRadius: "5px",
-                color: "#111",
-                "& fieldset": {
-                  border: "none",
-                },
-              },
-              "& .MuiInputBase-input": {
-                color: "#111",
-              },
-            }}
+            sx={inputSx}
           />
         </Box>
 
-      
-
-        <Box
-          sx={{
-            width: "100%",
-            marginBottom: "18px",
-          }}
-        >
-          <Typography
-            sx={{
-              color: "#2b1919",
-              fontSize: "15px",
-              fontWeight: 600,
-              marginBottom: "8px",
-            }}
-          >
+        <Box sx={{ mb: "20px" }}>
+          <Typography component="label" htmlFor="login-password" sx={{ ...labelSx, display: "block" }}>
             Password
           </Typography>
-
           <TextField
+            id="login-password"
             fullWidth
             type={showPassword ? "text" : "password"}
             variant="outlined"
-            size="small"
             name="password"
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            sx={inputSx}
             slotProps={{
-              htmlInput: { "aria-label": "Password" },
               input: {
                 endAdornment: (
                   <InputAdornment position="end">
                     <IconButton
-                      onClick={() => setShowPassword(!showPassword)}
+                      onClick={() => setShowPassword((v) => !v)}
                       edge="end"
-                      aria-label={
-                        showPassword
-                          ? "Hide password"
-                          : "Show password"
-                      }
-                      sx={{
-                        color: "#555",
-                        "&:hover": {
-                          backgroundColor: "rgba(0, 0, 0, 0.05)",
-                        },
-                      }}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      sx={{ color: "#555" }}
                     >
-                      {showPassword ? (
-                        <FullscreenExit />
-                      ) : (
-                        <Fullscreen />
-                      )}
+                      {showPassword ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
                     </IconButton>
                   </InputAdornment>
                 ),
-              },
-            }}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                height: "40px",
-                backgroundColor: "#e3e9ee",
-                borderRadius: "5px",
-                color: "#111",
-                "& fieldset": {
-                  border: "none",
-                },
-              },
-              "& .MuiInputBase-input": {
-                color: "#111",
               },
             }}
           />
         </Box>
 
         {error && (
-          <Typography role="alert" sx={{ color: "#c62828", fontSize: "14px", width: "100%", mt: "-8px", mb: "10px" }}>
+          <Typography role="alert" sx={{ color: "#ff8a80", fontSize: "14px", mt: "-6px", mb: "14px" }}>
             {error}
           </Typography>
         )}
 
-        {/*  log button */}
         <Button
           type="submit"
           disabled={loading}
           fullWidth
           variant="contained"
+          disableElevation
           sx={{
-            height: "43px",
-            backgroundColor: "#df2b2f",
-            color: "#ffffff",
-            fontSize: "16px",
+            height: "44px",
+            backgroundColor: GREEN,
+            color: "#fff",
+            fontSize: "17px",
             fontWeight: 400,
-            borderRadius: "5px",
+            borderRadius: "4px",
             textTransform: "uppercase",
-            boxShadow: "none",
-            "&:hover": {
-              backgroundColor: "#c92327",
-              boxShadow: "none",
-            },
+            "&:hover": { backgroundColor: GREEN_HOVER },
+            "&.Mui-disabled": { backgroundColor: GREEN, color: "rgba(255,255,255,0.7)" },
           }}
         >
           {loading ? "Signing in…" : "Login"}
