@@ -81,7 +81,9 @@ jobs:
           if [ "$NEW" != "$OLD" ]; then
             echo "package-lock.json changed → npm install"
             source "${{ vars.NODE_VENV }}"
-            npm install --no-audit --no-fund
+            # --ignore-scripts: the postinstall (PDF worker copy) can't run inside cPanel's
+            # nodevenv folder; the worker was already built on GitHub and uploaded with public/
+            npm install --no-audit --no-fund --ignore-scripts
             echo "$NEW" > .deployed-lock
           fi
           mkdir -p tmp && touch tmp/restart.txt   # tells Passenger to restart the app
