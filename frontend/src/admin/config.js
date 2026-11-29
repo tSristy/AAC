@@ -1,0 +1,278 @@
+'use client';
+// Admin sections: list columns and form fields for each CMS resource.
+// Field types: text, textarea, richtext, image, pdf, switch, number, select, autocomplete,
+//              date, datetime, product (FAQ → product), children (Product features)
+import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
+import ViewCarouselOutlinedIcon from '@mui/icons-material/ViewCarouselOutlined';
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import FormatQuoteOutlinedIcon from '@mui/icons-material/FormatQuoteOutlined';
+import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
+import NewspaperOutlinedIcon from '@mui/icons-material/NewspaperOutlined';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
+import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
+import WorkOutlinedIcon from '@mui/icons-material/WorkOutlined';
+import MailOutlineIcon from '@mui/icons-material/MailOutlined';
+import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
+
+const fmtDate = (v) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+
+export const RESOURCES = {
+    banners: {
+        label: 'Banners',
+        singular: 'Banner',
+        icon: ViewCarouselOutlinedIcon,
+        description: 'Slides at the top of the homepage. Drag rows to change their order.',
+        sortable: true,
+        thumb: 'image',
+        thumbShape: 'wide',
+        title: 'title',
+        subtitle: (r) => r.subtitle,
+        chips: (r) => [r.isActive ? { label: 'Live', color: 'success' } : { label: 'Hidden' }],
+        columns: [{ label: 'Button', render: (r) => (r.buttonText ? `${r.buttonText} → ${r.buttonLink || ''}` : '—') }],
+        defaults: { isActive: true },
+        fields: [
+            { name: 'image', label: 'Banner image', type: 'image', preset: 'banner', aspect: '16 / 7', required: true, help: 'Wide photo, at least 1920 × 840 px. It is converted to WebP automatically.' },
+            { name: 'title', label: 'Heading', type: 'text', required: true },
+            { name: 'subtitle', label: 'Sub-heading', type: 'text' },
+            { name: 'buttonText', label: 'Button text', type: 'text', half: true, placeholder: 'Know More' },
+            { name: 'buttonLink', label: 'Button link', type: 'text', half: true, placeholder: '/aac-blocks', help: 'A page on this site (/contact) or a full link.' },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
+        ],
+    },
+
+    products: {
+        label: 'Products',
+        singular: 'Product',
+        icon: Inventory2OutlinedIcon,
+        description: 'Products appear on the homepage and in the Products menu automatically. Drag rows to change their order.',
+        sortable: true,
+        thumb: 'cardImage',
+        title: 'name',
+        subtitle: (r) => r.path || `/products/${r.slug}`,
+        chips: (r) => [
+            r.isActive ? null : { label: 'Hidden' },
+            r.showOnHome ? { label: 'Homepage', color: 'success' } : null,
+            r.showInMenu ? { label: 'Menu', color: 'info' } : null,
+        ].filter(Boolean),
+        defaults: { isActive: true, showOnHome: true, showInMenu: true, features: [] },
+        drawerWidth: 900,
+        fields: [
+            { section: 'Details' },
+            { name: 'name', label: 'Product name', type: 'text', required: true },
+            { name: 'tagline', label: 'Tagline', type: 'text' },
+            { name: 'description', label: 'Description', type: 'textarea', rows: 5 },
+            { name: 'suitableFor', label: 'Suitable for', type: 'text', half: true },
+            { name: 'sizes', label: 'Sizes', type: 'text', half: true, placeholder: '600mm x 200mm x 100mm, 150mm' },
+            { section: 'Images', help: 'All images are converted to WebP and resized automatically.' },
+            { name: 'image', label: 'Product page image', type: 'image', preset: 'large', aspect: '1 / 1', half: true },
+            { name: 'menuImage', label: 'Menu image', type: 'image', preset: 'medium', aspect: '1 / 1', half: true },
+            { name: 'cardImage', label: 'Homepage card', type: 'image', preset: 'large', aspect: '3 / 4', half: true },
+            { name: 'cardHoverImage', label: 'Homepage card (on hover)', type: 'image', preset: 'large', aspect: '3 / 4', half: true },
+            { section: 'Features', help: 'Shown in the Features section of the product page.' },
+            {
+                name: 'features',
+                type: 'children',
+                itemLabel: 'Feature',
+                fields: [
+                    { name: 'icon', label: 'Icon', type: 'image', preset: 'small', aspect: '1 / 1', compact: true },
+                    { name: 'title', label: 'Title', type: 'text', required: true },
+                    { name: 'description', label: 'Description', type: 'textarea', rows: 3 },
+                ],
+            },
+            { section: 'Visibility & page' },
+            { name: 'showOnHome', label: 'Show on homepage', type: 'switch', half: true },
+            { name: 'showInMenu', label: 'Show in Products menu', type: 'switch', half: true },
+            { name: 'isActive', label: 'Published', type: 'switch', half: true },
+            { name: 'path', label: 'Custom page address (advanced)', type: 'text', half: true, placeholder: 'Leave empty', help: 'Only for products with a specially designed page, like /aac-blocks. Leave empty to use the standard product page.' },
+            { name: 'slug', label: 'URL name', type: 'text', half: true, help: 'Created from the name if left empty.', editOnly: true },
+        ],
+    },
+
+    testimonials: {
+        label: 'Testimonials',
+        singular: 'Testimonial',
+        icon: FormatQuoteOutlinedIcon,
+        description: 'What clients say. The first three marked "Show on homepage" appear on the homepage.',
+        sortable: true,
+        thumb: 'photo',
+        thumbShape: 'round',
+        title: 'name',
+        subtitle: (r) => r.position,
+        chips: (r) => [r.isActive ? null : { label: 'Hidden' }, r.showOnHome ? { label: 'Homepage', color: 'success' } : null].filter(Boolean),
+        columns: [{ label: 'Message', render: (r) => (r.message?.length > 90 ? `${r.message.slice(0, 90)}…` : r.message) }],
+        defaults: { isActive: true, showOnHome: true },
+        fields: [
+            { name: 'photo', label: 'Photo', type: 'image', preset: 'small', aspect: '1 / 1', round: true, compact: true },
+            { name: 'name', label: 'Name', type: 'text', required: true, half: true },
+            { name: 'position', label: 'Position & company', type: 'text', half: true, placeholder: 'CEO, ABC Construction' },
+            { name: 'message', label: 'Testimonial', type: 'textarea', rows: 5, required: true },
+            { name: 'showOnHome', label: 'Show on homepage', type: 'switch', half: true },
+            { name: 'isActive', label: 'Published', type: 'switch', half: true },
+        ],
+    },
+
+    reports: {
+        label: 'Test Reports',
+        singular: 'Test Report',
+        icon: ScienceOutlinedIcon,
+        description: 'Laboratory reports (PDF). They are grouped by testing institute on the website.',
+        sortable: true,
+        title: 'title',
+        subtitle: (r) => [r.productName, r.standard].filter(Boolean).join(' · '),
+        chips: (r) => [{ label: r.lab, color: 'success' }, r.isActive ? null : { label: 'Hidden' }].filter(Boolean),
+        columns: [{ label: 'File', render: (r) => (r.file ? <a href={r.file} target="_blank" rel="noopener noreferrer">Open PDF</a> : '—') }],
+        filters: [{ name: 'lab', label: 'Institute', options: ['BUET', 'BCSIR', 'MIST'] }],
+        defaults: { isActive: true, lab: 'BUET' },
+        fields: [
+            { name: 'file', label: 'Report PDF', type: 'pdf', required: true },
+            { name: 'title', label: 'Test name', type: 'text', required: true, placeholder: 'Compressive Strength' },
+            { name: 'lab', label: 'Testing institute', type: 'autocomplete', options: ['BUET', 'BCSIR', 'MIST'], required: true, half: true, help: 'Pick one or type a new institute.' },
+            { name: 'labDepartment', label: 'Department', type: 'text', half: true, placeholder: 'Dept. of Civil Engineering' },
+            { name: 'productName', label: 'Product tested', type: 'text', half: true, placeholder: 'AAC Blocks' },
+            { name: 'standard', label: 'Standard / method', type: 'text', half: true, placeholder: 'ASTM C1386' },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
+        ],
+    },
+
+    news: {
+        label: 'News & Events',
+        singular: 'News item',
+        icon: NewspaperOutlinedIcon,
+        description: 'Events, exhibitions, news and articles. The latest three marked "Show on homepage" appear on the homepage.',
+        thumb: 'featuredImage',
+        thumbShape: 'wide',
+        title: 'title',
+        subtitle: (r) => [r.dateText || fmtDate(r.publishedAt), r.location].filter(Boolean).join(' · '),
+        chips: (r) => [{ label: r.type, color: 'info' }, r.isPublished ? null : { label: 'Draft' }, r.showOnHome ? { label: 'Homepage', color: 'success' } : null].filter(Boolean),
+        filters: [{ name: 'type', label: 'Type', options: [['event', 'Event'], ['news', 'News'], ['article', 'Article']] }],
+        defaults: { isPublished: true, showOnHome: true, type: 'event' },
+        drawerWidth: 900,
+        viewUrl: (r) => `/event-exhibitions/${r.slug}`,
+        fields: [
+            { name: 'featuredImage', label: 'Featured image', type: 'image', preset: 'large', aspect: '16 / 9' },
+            { name: 'title', label: 'Title', type: 'text', required: true },
+            { name: 'type', label: 'Type', type: 'select', options: [['event', 'Event / Exhibition'], ['news', 'News'], ['article', 'Article']], third: true },
+            { name: 'dateText', label: 'Date to display', type: 'text', third: true, placeholder: 'e.g. 12–14 March 2026', help: 'Optional. Empty = publish date.' },
+            { name: 'location', label: 'Location', type: 'text', third: true },
+            { name: 'excerpt', label: 'Short summary', type: 'textarea', rows: 2, help: 'Shown on cards and in search results.' },
+            { name: 'content', label: 'Full story', type: 'richtext' },
+            { name: 'publishedAt', label: 'Publish date', type: 'datetime', half: true, help: 'Set a future date to schedule.' },
+            { name: 'slug', label: 'URL name', type: 'text', half: true, editOnly: true },
+            { name: 'showOnHome', label: 'Show on homepage', type: 'switch', half: true },
+            { name: 'isPublished', label: 'Published', type: 'switch', half: true },
+        ],
+    },
+
+    blogs: {
+        label: 'Blogs',
+        singular: 'Blog post',
+        icon: ArticleOutlinedIcon,
+        description: 'Articles for the Blog page.',
+        thumb: 'coverImage',
+        thumbShape: 'wide',
+        title: 'title',
+        subtitle: (r) => [fmtDate(r.publishedAt), r.author].filter(Boolean).join(' · '),
+        chips: (r) => [r.category ? { label: r.category, color: 'info' } : null, r.isPublished ? null : { label: 'Draft' }].filter(Boolean),
+        defaults: { isPublished: true, author: 'Great Wall Technical Team' },
+        drawerWidth: 900,
+        viewUrl: (r) => `/blog/${r.slug}`,
+        fields: [
+            { name: 'coverImage', label: 'Cover image', type: 'image', preset: 'large', aspect: '16 / 9' },
+            { name: 'title', label: 'Title', type: 'text', required: true },
+            { name: 'category', label: 'Category', type: 'autocomplete', optionsFrom: 'blogs/category', third: true },
+            { name: 'author', label: 'Author', type: 'text', third: true },
+            { name: 'publishedAt', label: 'Publish date', type: 'datetime', third: true },
+            { name: 'excerpt', label: 'Short summary', type: 'textarea', rows: 2, help: 'Shown on the blog list.' },
+            { name: 'content', label: 'Article', type: 'richtext' },
+            { name: 'metaDescription', label: 'Search engine description', type: 'textarea', rows: 2, help: 'Optional. Up to 160 characters works best for Google.' },
+            { name: 'slug', label: 'URL name', type: 'text', half: true, editOnly: true },
+            { name: 'isPublished', label: 'Published', type: 'switch', half: true },
+        ],
+    },
+
+    clients: {
+        label: 'Clients',
+        singular: 'Client',
+        icon: HandshakeOutlinedIcon,
+        description: 'Logos in the "Trusted by" strip on the homepage. Drag rows to change their order.',
+        sortable: true,
+        thumb: 'logo',
+        thumbFit: 'contain',
+        title: 'name',
+        subtitle: (r) => r.website,
+        chips: (r) => [r.isActive ? null : { label: 'Hidden' }].filter(Boolean),
+        defaults: { isActive: true },
+        fields: [
+            { name: 'logo', label: 'Logo', type: 'image', preset: 'small', aspect: '1 / 1', fit: 'contain', required: true, compact: true, help: 'Square logo on a white or transparent background.' },
+            { name: 'name', label: 'Company name', type: 'text', required: true },
+            { name: 'website', label: 'Website', type: 'text', placeholder: 'https://…' },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
+        ],
+    },
+
+    faqs: {
+        label: 'FAQ',
+        singular: 'Question',
+        icon: QuizOutlinedIcon,
+        description: 'Questions on the FAQ page and at the bottom of each product page.',
+        title: 'question',
+        subtitle: (r) => (r.answer?.length > 110 ? `${r.answer.slice(0, 110)}…` : r.answer),
+        chips: (r) => [{ label: r.product?.name || 'General', color: r.product ? 'info' : 'default' }, r.isActive ? null : { label: 'Hidden' }].filter(Boolean),
+        filters: [{ name: 'productId', label: 'Product', optionsFrom: 'products', allLabel: 'All products', extra: [['null', 'General']] }],
+        defaults: { isActive: true, productId: null, sortOrder: 0 },
+        fields: [
+            { name: 'productId', label: 'Show under', type: 'product', half: true },
+            { name: 'sortOrder', label: 'Order', type: 'number', half: true, help: 'Lower numbers show first.' },
+            { name: 'question', label: 'Question', type: 'text', required: true },
+            { name: 'answer', label: 'Answer', type: 'textarea', rows: 5, required: true },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
+        ],
+    },
+
+    jobs: {
+        label: 'Careers',
+        singular: 'Job opening',
+        icon: WorkOutlinedIcon,
+        description: 'Job openings on the Career page. Jobs disappear automatically after their deadline.',
+        sortable: true,
+        title: 'title',
+        subtitle: (r) => [r.department, r.location, r.employmentType].filter(Boolean).join(' · '),
+        chips: (r) => [
+            r.acceptingApplications ? { label: 'Taking applications', color: 'success' } : { label: 'Closed' },
+            r.isActive ? null : { label: 'Hidden' },
+        ].filter(Boolean),
+        columns: [{ label: 'Deadline', render: (r) => fmtDate(r.deadline) }],
+        defaults: { isActive: true, acceptingApplications: true, employmentType: 'Full-time' },
+        drawerWidth: 900,
+        fields: [
+            { name: 'title', label: 'Job title', type: 'text', required: true },
+            { name: 'department', label: 'Department', type: 'text', third: true },
+            { name: 'location', label: 'Location', type: 'text', third: true, placeholder: 'Dhaka / Factory, Gazipur' },
+            { name: 'employmentType', label: 'Job type', type: 'autocomplete', options: ['Full-time', 'Part-time', 'Contract', 'Internship'], third: true },
+            { name: 'vacancies', label: 'Vacancies', type: 'number', third: true },
+            { name: 'experience', label: 'Experience', type: 'text', third: true, placeholder: '2–3 years' },
+            { name: 'salary', label: 'Salary', type: 'text', third: true, placeholder: 'Negotiable' },
+            { name: 'summary', label: 'Short summary', type: 'textarea', rows: 2 },
+            { name: 'description', label: 'Job description', type: 'richtext', help: 'Responsibilities, requirements, benefits…' },
+            { name: 'deadline', label: 'Application deadline', type: 'date', half: true },
+            { name: 'applyLink', label: 'Apply link', type: 'text', half: true, placeholder: 'https://forms.gle/…', help: 'Google Form, bdjobs, LinkedIn… Leave empty to use the form on the Career page.' },
+            { name: 'acceptingApplications', label: 'Taking applications', type: 'switch', half: true },
+            { name: 'isActive', label: 'Show on website', type: 'switch', half: true },
+        ],
+    },
+};
+
+export const NAV = [
+    { section: 'General' },
+    { href: '/admin', label: 'Dashboard', icon: DashboardOutlinedIcon, exact: true },
+    { href: '/admin/messages', label: 'Messages', icon: MailOutlineIcon, badge: 'unread' },
+    { section: 'Content' },
+    ...['banners', 'products', 'testimonials', 'reports', 'news', 'blogs', 'clients', 'faqs', 'jobs'].map((key) => ({
+        href: `/admin/${key}`,
+        label: RESOURCES[key].label,
+        icon: RESOURCES[key].icon,
+    })),
+    { section: 'Account' },
+    { href: '/admin/account', label: 'Account', icon: ManageAccountsOutlinedIcon },
+];

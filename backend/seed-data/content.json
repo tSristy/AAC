@@ -1,0 +1,588 @@
+{
+  "banners": [
+    {
+      "title": "High-Quality AAC Blocks for Modern Construction",
+      "subtitle": "Durable, Lightweight, and Eco-Friendly Building Solutions",
+      "image": "server/heroB1.png",
+      "buttonText": "Know More",
+      "buttonLink": "/aac-blocks",
+      "preset": "banner"
+    },
+    {
+      "title": "Bangladesh’s Trusted AAC BlocksManufacturer",
+      "subtitle": "Providing Innovative and Sustainable Building Solutions",
+      "image": "server/heroB2.png",
+      "buttonText": "Contact Us",
+      "buttonLink": "/contact",
+      "preset": "banner"
+    }
+  ],
+  "products": [
+    {
+      "slug": "aac-blocks",
+      "name": "AAC Blocks",
+      "path": "/aac-blocks",
+      "tagline": "Redefining the Future of Sustainable Construction",
+      "suitableFor": "Residential, Commercial, Industrial & Institutional Projects",
+      "description": "Great Wall AAC Blocks is the solution for modern home construction. Our cutting-edge AAC blocks ensure your project is completed with superior quality, accelerated timelines, and reduced costs.",
+      "image": "server/pBlock.png",
+      "cardImage": "server/block.png",
+      "cardHoverImage": "server/blockHover.png",
+      "menuImage": "server/menuP1.png",
+      "features": [
+        {
+          "title": "Lightweight Composition",
+          "description": "AAC Blocks are approximately one-third the weight of standard clay bricks. Their unique cellular structure is created through a chemical reaction that forms millions of tiny air bubbles. This reduces the building's dead load, resulting in substantial savings on foundation costs and reducing steel consumption by up to 20%.",
+          "icon": "server/blockIcon/icon1.png",
+          "sortOrder": 0
+        },
+        {
+          "title": "High Thermal Insulation",
+          "description": "The tiny air pores in AAC blocks provide excellent thermal insulation, significantly reducing the energy required for heating and cooling, making buildings more energy-efficient.",
+          "icon": "server/blockIcon/icon2.png",
+          "sortOrder": 1
+        },
+        {
+          "title": "Exceptional Fire Resistance",
+          "description": "Depending on their thickness, AAC blocks can provide fire resistance for up to 4~6 hours. They are non-combustible and do not emit toxic fumes when exposed to high temperatures.",
+          "icon": "server/blockIcon/icon3.png",
+          "sortOrder": 2
+        },
+        {
+          "title": "Acoustic Performance",
+          "description": "The porous structure of AAC blocks offers excellent sound absorption, making them ideal for hospitals, hotels, educational institutions, and multi-family residential buildings where noise reduction is essential.",
+          "icon": "server/blockIcon/icon4.png",
+          "sortOrder": 3
+        },
+        {
+          "title": "Cost Efficiency",
+          "description": "Due to their larger size, fewer AAC blocks are required per square meter, resulting in faster construction and lower labor costs. Their lightweight nature also reduces structural dead load, allowing savings in steel and cement for the building frame.",
+          "icon": "server/blockIcon/icon5.png",
+          "sortOrder": 4
+        },
+        {
+          "title": "Workability",
+          "description": "AAC blocks are easy to cut, drill, sand, and route using standard carbon steel tools. This enables precise masonry work and simplifies the installation of electrical wiring and plumbing conduits.",
+          "icon": "server/blockIcon/icon6.png",
+          "sortOrder": 5
+        },
+        {
+          "title": "Eco-Friendly & Sustainable",
+          "description": "Unlike traditional red clay bricks that require fertile topsoil, AAC blocks are manufactured using sand, cement, and other industrial materials. This helps preserve agricultural land, reduces environmental degradation, and protects ecosystems from clay excavation.",
+          "icon": "server/blockIcon/icon7.png",
+          "sortOrder": 6
+        },
+        {
+          "title": "Pest Resistance",
+          "description": "As an inorganic building material, AAC blocks are resistant to termites, rodents, and fungal growth, contributing to a longer-lasting and more durable structure.",
+          "icon": "server/blockIcon/icon8.png",
+          "sortOrder": 7
+        },
+        {
+          "title": "Reduced Carbon Emissions",
+          "description": "The production of sand-based AAC blocks generates significantly fewer greenhouse gas emissions and pollutants than conventional brick kilns, which commonly rely on coal or wood as fuel.",
+          "icon": "server/blockIcon/icon9.png",
+          "sortOrder": 8
+        }
+      ]
+    },
+    {
+      "slug": "aac-panels",
+      "name": "AAC Panels",
+      "path": "/aac-panels",
+      "tagline": "The Future of Sustainable Building",
+      "suitableFor": "Residential, Commercial, Industrial & Institutional Projects",
+      "description": "Reinforced AAC wall panels for fast, clean and precise construction.",
+      "image": "server/pPanel.png",
+      "cardImage": "server/panel.png",
+      "cardHoverImage": "server/panelHover.png",
+      "menuImage": "server/menuP2.png",
+      "features": [
+        {
+          "title": "Corrosion-Protected Steel Reinforcement",
+          "description": "Great Wall AAC Panels are engineered with internal, corrosion-protected steel reinforcement. This high-tensile steel core provides the structural backbone required for long-term stability, enhanced durability, and superior load-bearing performance.",
+          "icon": "server/panelIcon/icon1.png",
+          "sortOrder": 0
+        },
+        {
+          "title": "Thermal Insulation & Energy Savings",
+          "description": "The unique cellular structure of AAC Panels acts as an effective thermal barrier, minimizing heat transfer and maintaining a comfortable indoor climate throughout the year. This can reduce energy consumption for heating and cooling by up to 25%.",
+          "icon": "server/panelIcon/icon2.png",
+          "sortOrder": 1
+        },
+        {
+          "title": "Superior Sound Insulation",
+          "description": "The internal air pockets within AAC Panels provide excellent acoustic performance with a Sound Transmission Class (STC) rating of 44 dB. They are an ideal solution for residential complexes, hospitals, educational institutions, and commercial buildings where noise reduction is essential.",
+          "icon": "server/panelIcon/icon3.png",
+          "sortOrder": 2
+        },
+        {
+          "title": "Uncompromising Fire Safety",
+          "description": "Great Wall AAC Panels feature a specialized cellular composition that provides exceptional fire resistance. With a certified fire rating of up to 4 hours, they help maintain structural integrity and improve building safety during fire incidents.",
+          "icon": "server/panelIcon/icon4.png",
+          "sortOrder": 3
+        },
+        {
+          "title": "4× Faster Construction",
+          "description": "AAC Panels can be installed up to four times faster than traditional AAC Blocks. Their tongue-and-groove design enables quick and easy installation, allowing installers to complete more than 10 square meters per person per day.",
+          "icon": "server/panelIcon/icon5.png",
+          "sortOrder": 4
+        },
+        {
+          "title": "No Coping or Bond Beam Required",
+          "description": "AAC Panels provide excellent structural stability for wall heights of up to 6 meters without requiring coping or bond beams. This reduces material requirements, speeds up construction, and significantly lowers labor costs.",
+          "icon": "server/panelIcon/icon6.png",
+          "sortOrder": 5
+        },
+        {
+          "title": "Space Optimization",
+          "description": "The thinner wall profile of AAC Panels increases the usable carpet area, maximizing valuable interior floor space for residential, commercial, and industrial buildings.",
+          "icon": "server/panelIcon/icon7.png",
+          "sortOrder": 6
+        },
+        {
+          "title": "Green Building Solution",
+          "description": "Manufactured using resource-efficient processes, Great Wall AAC Panels are an environmentally friendly building material. They support green building initiatives and contribute toward LEED and other sustainable building certifications.",
+          "icon": "server/panelIcon/icon8.png",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "slug": "block-fix-adhesive",
+      "name": "Block-Fix Adhesive",
+      "path": "/block-fix-adhesive",
+      "tagline": "High-Performance Polymer-Modified Thin-Bed Mortar",
+      "suitableFor": "Laying AAC blocks and panels, interior and exterior walls",
+      "description": "A polymer-modified thin-bed adhesive for laying AAC blocks and panels.",
+      "image": "server/pFix.png",
+      "cardImage": "server/counter.jpg",
+      "cardHoverImage": "server/counterHover.png",
+      "menuImage": "server/menuP3.png",
+      "features": [
+        {
+          "title": "High Bond Strength",
+          "description": "Delivers exceptional load-bearing capacity with special polymers, providing adhesive strength exceeding 0.41 MPa for superior structural stability.",
+          "icon": "server/fixIcon/icon1.png",
+          "sortOrder": 0
+        },
+        {
+          "title": "No Shrinkage Cracks & Water Resistance",
+          "description": "Prevents water seepage, percolation, and shrinkage cracks while ensuring precise wall leveling and long-lasting moisture protection.",
+          "icon": "server/fixIcon/icon2.png",
+          "sortOrder": 1
+        },
+        {
+          "title": "Self-Curing Technology",
+          "description": "Advanced water-retention polymers eliminate the need for post-application water curing, saving labor, time, and water.",
+          "icon": "server/fixIcon/icon3.png",
+          "sortOrder": 2
+        },
+        {
+          "title": "High Coverage & Efficiency",
+          "description": "A single 25 kg bag covers 50–60 sq. ft. at 3–5 mm thickness, offering high-volume yield and consistent quality.",
+          "icon": "server/fixIcon/icon4.png",
+          "sortOrder": 3
+        },
+        {
+          "title": "Optimal Thermal Insulation",
+          "description": "Ultra-thin joints minimize thermal bridging across block walls, improving insulation and overall building energy efficiency.",
+          "icon": "server/fixIcon/icon5.png",
+          "sortOrder": 4
+        },
+        {
+          "title": "High Impact Resistance",
+          "description": "Designed to absorb physical stress and vibration, making it suitable for demanding interior and exterior applications.",
+          "icon": "server/fixIcon/icon6.png",
+          "sortOrder": 5
+        },
+        {
+          "title": "Pre-Mixed Convenience",
+          "description": "Factory-blended and ready to use. Simply add clean water on-site for faster preparation compared to conventional mortar.",
+          "icon": "server/fixIcon/icon7.png",
+          "sortOrder": 6
+        },
+        {
+          "title": "Zero Site Wastage",
+          "description": "Easy mixing and quick application reduce labor costs and material waste, maximizing overall cost efficiency on the job site.",
+          "icon": "server/fixIcon/icon8.png",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "slug": "power-mash",
+      "name": "Power-Mash",
+      "path": "/power-mash",
+      "tagline": "Invisible Structural Reinforcement & Crack Protection",
+      "suitableFor": "AAC blocks, clay bricks, concrete masonry and partition walls",
+      "description": "Reinforcing mesh that controls shrinkage and settlement cracks at masonry joints.",
+      "image": "server/pMash.png",
+      "cardImage": "server/mortar.png",
+      "cardHoverImage": "server/mortarHover.png",
+      "menuImage": "server/menuP4.png",
+      "features": [
+        {
+          "title": "Crack Control",
+          "description": "Minimizes shrinkage and settlement cracks at joints.",
+          "icon": "server/mashIcon/icon1.png",
+          "sortOrder": 0
+        },
+        {
+          "title": "Strong Bonding",
+          "description": "Improves tensile strength across masonry interfaces.",
+          "icon": "server/mashIcon/icon2.png",
+          "sortOrder": 1
+        },
+        {
+          "title": "Easy to Apply",
+          "description": "Lightweight, flexible, and cuts easily to size.",
+          "icon": "server/mashIcon/icon3.png",
+          "sortOrder": 2
+        },
+        {
+          "title": "Multipurpose Use",
+          "description": "Suitable for walls, beams, lintels, and door/window joints.",
+          "icon": "server/mashIcon/icon4.png",
+          "sortOrder": 3
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "MD NUR NABI MEHEDI",
+      "position": "CEO, ABC Construction",
+      "message": "Great Wall AAC Blocks have transformed our construction projects. Their durability and energy efficiency have significantly improved our building quality, and our clients are thrilled with the results.",
+      "photo": "https://img.magnific.com/free-photo/young-bearded-man-with-striped-shirt_273609-5677.jpg?w=360"
+    },
+    {
+      "name": "Jane Smith",
+      "position": "Project Manager, XYZ Builders",
+      "message": "We have been using Great Wall AAC Blocks for several projects now, and the feedback from our clients has been overwhelmingly positive. The blocks are easy to work with, and the finished buildings are not only strong but also more comfortable for occupants.",
+      "photo": "https://d113wk4ga3f0l0.cloudfront.net/c?o=eJyVkE9rwzAMxb-LYLfGTpOmS3LtoTA6Bu1hR2MSNXHzx8ZyEpbS7z4HyrIdJ9DhPQn0e7oD6cEWKAbbQg61c4ZyzilmspOz7uVErNAd981aVdWOnC4apjpZIbHBtFqWxIzV5VA4pXveYamkUA47YSyOCif67SWv2TaO-XYf7XbhPs22wflSSbwd3j_e5vMwH6fPutClPDU8XCoSp0ugCt0HYcpupoINNPjlSa_J9RpnXk6qdDXkaRZuoMYF8Sk8stHkr0J-h__Fk0To_sSapEPbSdsQX_fEj8tMX60skCQvsNI8ZalItyMKg_7fvfejZAMWSc0oKitH5ZZcBz9CC4_HN4sgja0=&s=98449b61c298785137ccf2cf8e23077d443b96a5"
+    },
+    {
+      "name": "Michael Johnson",
+      "position": "Architect, DesignPro",
+      "message": "As an architect, I appreciate the versatility and sustainability of Great Wall AAC Blocks. They allow for creative designs while also contributing to environmentally responsible construction practices.",
+      "photo": "https://d113wk4ga3f0l0.cloudfront.net/c?o=eJyVkE9rwzAMxb-LYLfGTpOmS3LtoTA6Bu1hR2MSNXHzx8ZyEpbS7z4HyrIdJ9DhPQn0e7oD6cEWKAbbQg61c4ZyzilmspOz7uVErNAd981aVdWOnC4apjpZIbHBtFqWxIzV5VA4pXveYamkUA47YSyOCif67SWv2TaO-XYf7XbhPs22wflSSbwd3j_e5vMwH6fPutClPDU8XCoSp0ugCt0HYcpupoINNPjlSa_J9RpnXk6qdDXkaRZuoMYF8Sk8stHkr0J-h__Fk0To_sSapEPbSdsQX_fEj8tMX60skCQvsNI8ZalItyMKg_7fvfejZAMWSc0oKitH5ZZcBz9CC4_HN4sgja0=&s=98449b61c298785137ccf2cf8e23077d443b96a5"
+    }
+  ],
+  "news": [
+    {
+      "title": "World Habitat Day 2026",
+      "type": "event",
+      "dateText": "2026",
+      "location": "Agargaon, Dhaka Bangladesh",
+      "featuredImage": "server/News/new1.jpeg",
+      "publishedAt": "2026-10-05T10:00:00Z"
+    },
+    {
+      "title": "Great Wall AAC Blocks & Panels at IAB Fair 2026",
+      "type": "event",
+      "dateText": "2026",
+      "location": "IAB Fair Dhaka, Bangladesh",
+      "featuredImage": "server/News/new2.jpeg",
+      "publishedAt": "2026-10-04T10:00:00Z"
+    }
+  ],
+  "clients": [
+    {
+      "name": "Client 1",
+      "logo": "server/partnerLogo/logo1.png"
+    },
+    {
+      "name": "Client 2",
+      "logo": "server/partnerLogo/logo2.jpg"
+    },
+    {
+      "name": "Client 4",
+      "logo": "server/partnerLogo/logo4.png"
+    },
+    {
+      "name": "Client 5",
+      "logo": "server/partnerLogo/logo5.jpg"
+    },
+    {
+      "name": "Client 6",
+      "logo": "server/partnerLogo/logo6.png"
+    },
+    {
+      "name": "Client 7",
+      "logo": "server/partnerLogo/logo7.jpg"
+    },
+    {
+      "name": "Client 8",
+      "logo": "server/partnerLogo/logo8.png"
+    },
+    {
+      "name": "Client 9",
+      "logo": "server/partnerLogo/logo9.jpg"
+    },
+    {
+      "name": "Client 10",
+      "logo": "server/partnerLogo/logo10.jpeg"
+    },
+    {
+      "name": "Client 11",
+      "logo": "server/partnerLogo/logo11.jpeg"
+    },
+    {
+      "name": "Client 12",
+      "logo": "server/partnerLogo/logo12.jpeg"
+    },
+    {
+      "name": "Client 13",
+      "logo": "server/partnerLogo/logo13.jpeg"
+    }
+  ],
+  "reports": [
+    {
+      "title": "Compressive Strength",
+      "lab": "BUET",
+      "labDepartment": "Dept. of Civil Engineering",
+      "standard": "ASTM C1386",
+      "productName": "AAC Blocks",
+      "file": "server/testReport/testReport1.pdf"
+    },
+    {
+      "title": "Dry Bulk Density",
+      "lab": "BUET",
+      "labDepartment": "Dept. of Civil Engineering",
+      "standard": "ASTM C1386",
+      "productName": "AAC Blocks",
+      "file": "server/testReport/testReport2.pdf"
+    },
+    {
+      "title": "Moisture Content",
+      "lab": "BUET",
+      "labDepartment": "Dept. of Civil Engineering",
+      "standard": "ASTM C1693",
+      "productName": "AAC Blocks",
+      "file": "server/testReport/testReport3.pdf"
+    },
+    {
+      "title": "Thermal Conductivity",
+      "lab": "BUET",
+      "labDepartment": "Dept. of Materials & Metallurgical Eng.",
+      "standard": "ASTM D7340",
+      "productName": "AAC Blocks",
+      "file": "server/testReport/testReport5.pdf"
+    },
+    {
+      "title": "Adhesive Analysis",
+      "lab": "BCSIR",
+      "labDepartment": "IGCRT",
+      "standard": "Compressive strength, setting time",
+      "productName": "Block-Fix Adhesive",
+      "file": "server/testReport/testReport4.pdf"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are AAC blocks and panels, and how are they made?",
+      "answer": "Autoclaved Aerated Concrete (AAC) is a lightweight, precast building material made from natural raw materials such as quartz sand, lime, cement, water, and an expansion agent. The mixture is cured under high-pressure steam in an autoclave, resulting in a cellular structure that delivers exceptional strength, thermal insulation, and durability.",
+      "productSlug": null,
+      "sortOrder": 0
+    },
+    {
+      "question": "Why is AAC considered a green building material?",
+      "answer": "AAC manufacturing uses eco-friendly raw materials, consumes less energy than traditional brick firing, and produces zero toxic emissions. Its superior insulation properties lower operational carbon footprints over the building's lifecycle, contributing toward green building certifications such as LEED.",
+      "productSlug": null,
+      "sortOrder": 1
+    },
+    {
+      "question": "Are AAC products resistant to moisture and pests?",
+      "answer": "Yes. AAC has microscopic closed pores that minimize capillary water absorption compared to traditional clay bricks, and standard external plastering or water-repellent coatings ensure long-term weather resistance. AAC is completely inorganic, making it immune to termites, mold, and pest infestations.",
+      "productSlug": null,
+      "sortOrder": 2
+    },
+    {
+      "question": "Are your products tested by an independent laboratory?",
+      "answer": "Yes. Our AAC blocks have been tested at BUET for compressive strength, dry bulk density, moisture content and thermal conductivity, and Block-Fix Adhesive has been analysed by BCSIR. You can view and download every report on our Reports page.",
+      "productSlug": null,
+      "sortOrder": 3
+    },
+    {
+      "question": "What sizes are available for AAC blocks?",
+      "answer": "All blocks are 600 mm long and 200 mm high, in thicknesses of 75, 100, 110, 120, 150, 200, 240, 250 and 300 mm. Custom sizes can also be produced to meet specific architectural requirements.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 0
+    },
+    {
+      "question": "How do AAC blocks compare to red clay bricks in weight?",
+      "answer": "AAC blocks are approximately one-third the weight of standard red clay bricks (dry density 650–750 kg/m³ vs 1800–2000 kg/m³). This reduces the dead load of the structure, allowing savings in foundation, steel and concrete, and improving seismic performance.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 1
+    },
+    {
+      "question": "What is the fire resistance of AAC blocks?",
+      "answer": "Depending on wall thickness, AAC blocks provide fire resistance of 4 to 6 hours. They are non-combustible and do not release toxic fumes at high temperatures.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 2
+    },
+    {
+      "question": "How good are AAC blocks for thermal and sound insulation?",
+      "answer": "AAC blocks have a thermal conductivity of about 0.14 W/m·K — far lower than clay brick (0.81) — which reduces heating and cooling loads. They also offer a sound reduction of 43–45 dB, making them well suited to homes, hospitals, hotels and schools.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 3
+    },
+    {
+      "question": "How many blocks do I need for my wall?",
+      "answer": "Each block covers about 1.29 sq. ft. of wall face. Use our AAC Calculator — enter your wall area and block size to get the number of blocks, volume in CBM and the Block-Fix Adhesive required.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 4
+    },
+    {
+      "question": "Do AAC blocks need to be soaked in water before laying?",
+      "answer": "No. Unlike clay bricks, AAC blocks should not be soaked. Brush away loose dust before applying adhesive. In hot weather, lightly dampening the surface with a wet sponge is enough to prevent rapid moisture suction.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 5
+    },
+    {
+      "question": "Can I cut AAC blocks or run wiring through them?",
+      "answer": "Yes. AAC blocks can be cut, drilled, sanded and chased with standard carbon steel tools, which makes electrical and plumbing conduit installation simple and precise.",
+      "productSlug": "aac-blocks",
+      "sortOrder": 6
+    },
+    {
+      "question": "What sizes are available for AAC panels?",
+      "answer": "Standard panels are 3000 mm long and 600 mm wide, in thicknesses of 75, 100, 120 and 150 mm. Contact us for project-specific lengths.",
+      "productSlug": "aac-panels",
+      "sortOrder": 0
+    },
+    {
+      "question": "Are AAC panels reinforced?",
+      "answer": "Yes. Great Wall AAC Panels contain corrosion-protected, high-tensile steel reinforcement (tensile strength above 500 N/mm²), giving them the strength for long-term stability and load-bearing performance.",
+      "productSlug": "aac-panels",
+      "sortOrder": 1
+    },
+    {
+      "question": "How much faster is construction with AAC panels?",
+      "answer": "Panels can be installed up to four times faster than AAC blocks. The tongue-and-groove design allows one installer to complete more than 10 square metres per day.",
+      "productSlug": "aac-panels",
+      "sortOrder": 2
+    },
+    {
+      "question": "Do AAC panel walls need coping or bond beams?",
+      "answer": "No. AAC panels provide structural stability for wall heights of up to 6 metres without coping or bond beams, reducing material, time and labor costs.",
+      "productSlug": "aac-panels",
+      "sortOrder": 3
+    },
+    {
+      "question": "What is the fire and sound rating of AAC panels?",
+      "answer": "AAC panels carry a fire rating of up to 4 hours and an STC sound insulation rating of 43–45 dB.",
+      "productSlug": "aac-panels",
+      "sortOrder": 4
+    },
+    {
+      "question": "When should I choose panels instead of blocks?",
+      "answer": "Panels suit projects where speed and usable floor area matter most — large partition walls, apartments and commercial fit-outs — because they go up quickly and the thinner wall profile frees up carpet area. Blocks are more flexible for walls with many openings or irregular layouts.",
+      "productSlug": "aac-panels",
+      "sortOrder": 5
+    },
+    {
+      "question": "Why use Block-Fix Adhesive instead of sand-cement mortar?",
+      "answer": "Sand-cement mortar needs a thick 12–15 mm joint, creates thermal bridges, adds dead weight and requires water curing. Block-Fix Adhesive is applied as a thin 3–5 mm bed, gives higher bond strength (above 0.41 MPa), prevents shrinkage cracks and needs no curing.",
+      "productSlug": "block-fix-adhesive",
+      "sortOrder": 0
+    },
+    {
+      "question": "How much area does one bag cover?",
+      "answer": "One 25 kg bag covers approximately 50–60 sq. ft. of wall at 3 mm joint thickness.",
+      "productSlug": "block-fix-adhesive",
+      "sortOrder": 1
+    },
+    {
+      "question": "How do I mix Block-Fix Adhesive?",
+      "answer": "Add about 4.5 litres of clean water to a 25 kg bag and mix to a smooth, lump-free paste. The mixed adhesive has a working time of approximately 30 minutes.",
+      "productSlug": "block-fix-adhesive",
+      "sortOrder": 2
+    },
+    {
+      "question": "Does Block-Fix Adhesive need water curing?",
+      "answer": "No. Its water-retention polymers keep moisture in the joint so the cement hydrates fully without external spraying, saving water and labor.",
+      "productSlug": "block-fix-adhesive",
+      "sortOrder": 3
+    },
+    {
+      "question": "What is the shelf life and how should it be stored?",
+      "answer": "Block-Fix Adhesive has a shelf life of 12 months from the date of manufacture when stored in its sealed bag in a cool, dry place.",
+      "productSlug": "block-fix-adhesive",
+      "sortOrder": 4
+    },
+    {
+      "question": "Can it be used for AAC panels and exterior walls?",
+      "answer": "Yes. It is formulated for laying both AAC blocks and panels, in interior and exterior wall applications.",
+      "productSlug": "block-fix-adhesive",
+      "sortOrder": 5
+    },
+    {
+      "question": "What is Power Mesh used for?",
+      "answer": "Power Mesh is a reinforcing mesh that controls shrinkage and settlement cracks at masonry joints. It is used on walls, beams, lintels and door/window joints, and where masonry meets concrete.",
+      "productSlug": "power-mash",
+      "sortOrder": 0
+    },
+    {
+      "question": "Which wall types can Power Mesh be used with?",
+      "answer": "It works with AAC blocks, clay bricks, concrete masonry and internal partition walls.",
+      "productSlug": "power-mash",
+      "sortOrder": 1
+    },
+    {
+      "question": "What roll sizes are available?",
+      "answer": "Standard rolls are 25 metres long, in widths of 50 mm, 75 mm and 100 mm, with a 5 mm x 5 mm mesh size.",
+      "productSlug": "power-mash",
+      "sortOrder": 2
+    },
+    {
+      "question": "Is Power Mesh difficult to install?",
+      "answer": "No. It is lightweight and flexible, cuts easily to size, and is embedded in the plaster or bed joint during normal construction.",
+      "productSlug": "power-mash",
+      "sortOrder": 3
+    }
+  ],
+  "blogs": [
+    {
+      "title": "Choosing the Right AAC Block Thickness for Your Walls",
+      "slug": "choosing-the-right-aac-block-thickness",
+      "excerpt": "From 100 mm partitions to 300 mm external walls — including our new 240 mm block — here is how to pick the right thickness for each wall.",
+      "category": "AAC Blocks",
+      "author": "Great Wall Technical Team",
+      "coverImage": "server/pBlock.png",
+      "publishedAt": "2026-11-20T09:00:00Z",
+      "content": "<p>Great Wall AAC Blocks are 600 mm long and 200 mm high, and come in 9 thicknesses: 75 mm, 100 mm, 110 mm, 120 mm, 150 mm, 200 mm, 240 mm, 250 mm, 300 mm. The right choice depends on what the wall has to do — divide a room, carry the weather, block noise or slow down a fire.</p>\n<h2>Internal partitions: 100–120 mm</h2>\n<p>For walls between rooms inside a flat or office, 100 mm to 120 mm blocks are usually enough. They keep walls slim, which adds usable floor area, and they are light to handle on upper floors.</p>\n<h2>Walls between units and corridors: 150–200 mm</h2>\n<p>Where privacy and fire separation matter more — between apartments, along corridors, around stairwells — 150 mm or 200 mm blocks give better sound reduction and a longer fire rating.</p>\n<h2>External and heavy-duty walls: 240–300 mm</h2>\n<p>Outer walls face sun, rain and wind. Thicker blocks give more thermal insulation, keeping interiors cooler and reducing air-conditioning costs. Our new 240 mm block sits between the 200 mm and 250 mm sizes, so designers can match a wall line or insulation target without jumping a full size.</p>\n<ul><li>Check your structural drawings first — the engineer may specify a thickness.</li><li>Thicker walls mean better insulation and fire resistance, but less floor area.</li><li>Use the same thickness for a whole wall run to keep plaster lines straight.</li></ul>\n<h2>Work out quantities before you order</h2>\n<p>Once you have chosen a thickness, use our AAC Calculator. Enter the wall area in square feet and pick the block size to see how many blocks, how many cubic metres and how much Block-Fix Adhesive you will need.</p>"
+    },
+    {
+      "title": "AAC Blocks vs Red Clay Bricks: What Changes on Site",
+      "slug": "aac-blocks-vs-red-clay-bricks",
+      "excerpt": "Lighter walls, fewer joints and better insulation. A practical comparison of AAC blocks and traditional clay bricks for Bangladeshi construction.",
+      "category": "Guides",
+      "author": "Great Wall Technical Team",
+      "coverImage": "server/project/p1.jpeg",
+      "publishedAt": "2026-11-10T09:00:00Z",
+      "content": "<p>Red clay bricks have been the default walling material in Bangladesh for generations. AAC blocks are now replacing them on many projects. Here is what actually changes when a site switches over.</p>\n<h2>Weight</h2>\n<p>AAC has a dry density of 650–750 kg/m³, against 1800–2000 kg/m³ for clay brick — roughly one-third the weight. A lighter wall means a lighter load on beams, columns and foundations, which can bring real savings in steel and concrete.</p>\n<h2>Speed</h2>\n<p>One AAC block (600 x 200 mm face) covers the area of many bricks, so there are far fewer pieces to lay and far fewer joints. Laid with thin-bed adhesive, walls go up much faster with the same crew.</p>\n<h2>Comfort and safety</h2>\n<ul><li>Thermal conductivity around 0.14 W/m·K vs 0.81 for clay brick — cooler rooms in summer.</li><li>Sound reduction of 43–45 dB — quieter homes, hospitals and classrooms.</li><li>Fire resistance of 4–6 hours depending on thickness, with no toxic fumes.</li><li>Inorganic material — no termites, rot or fungal growth.</li></ul>\n<h2>Environment</h2>\n<p>Clay bricks are made from fertile topsoil and fired in kilns that often burn coal or wood. AAC is made from sand, cement and lime and cured with steam, preserving agricultural land and cutting emissions.</p>\n<p>All the figures above are on our Technical Specifications page, and our independent BUET test reports are available on the Reports page.</p>"
+    },
+    {
+      "title": "Why Thin-Bed Adhesive Beats Sand-Cement Mortar for AAC",
+      "slug": "why-thin-bed-adhesive-beats-mortar",
+      "excerpt": "A 3 mm joint instead of 12 mm. Why Block-Fix Adhesive gives stronger, faster and drier AAC walls — and how to use it properly.",
+      "category": "Block-Fix Adhesive",
+      "author": "Great Wall Technical Team",
+      "coverImage": "server/pFix.png",
+      "publishedAt": "2026-10-28T09:00:00Z",
+      "content": "<p>AAC blocks are made to tight dimensional tolerances. Laying them with a thick sand-cement joint throws that precision away. A thin-bed adhesive such as Great Wall Block-Fix keeps the wall straight, strong and quick to build.</p>\n<h2>The problem with thick mortar joints</h2>\n<ul><li>Joints of 12–15 mm add weight and use a lot of material.</li><li>Each thick joint is a thermal bridge that lets heat through the wall.</li><li>Mortar must be water-cured for days, slowing the next trade.</li><li>Shrinkage of thick joints is a common cause of hairline cracks.</li></ul>\n<h2>What thin-bed adhesive does differently</h2>\n<p>Block-Fix is applied in a 3–5 mm bed. Its polymers give a bond strength above 0.41 MPa and hold water inside the joint so the cement cures by itself — no spraying needed. One 25 kg bag covers about 50–60 sq. ft. of wall.</p>\n<h2>Good practice on site</h2>\n<ul><li>Mix about 4.5 litres of clean water per 25 kg bag to a smooth paste.</li><li>Use within roughly 30 minutes of mixing.</li><li>Do not soak AAC blocks — just brush off dust (dampen lightly in very hot weather).</li><li>Spread with a notched trowel to get an even, full joint.</li></ul>"
+    },
+    {
+      "title": "Building Faster with Reinforced AAC Wall Panels",
+      "slug": "building-faster-with-aac-panels",
+      "excerpt": "Steel-reinforced AAC panels go up up to four times faster than blocks. When to use them and what sizes are available.",
+      "category": "AAC Panels",
+      "author": "Great Wall Technical Team",
+      "coverImage": "server/pPanel.png",
+      "publishedAt": "2026-10-15T09:00:00Z",
+      "content": "<p>Great Wall AAC Panels are 3000 mm long and 600 mm wide, available in 75 mm, 100 mm, 120 mm, 150 mm thicknesses. Each panel carries corrosion-protected steel reinforcement, so one piece can span a full storey height.</p>\n<h2>Where panels make the most sense</h2>\n<ul><li>Long, straight partition walls in apartments, offices and hotels.</li><li>Projects on a tight schedule — panels install up to four times faster than blocks.</li><li>Buildings where every square foot of floor counts — slimmer walls add carpet area.</li></ul>\n<h2>Less structure around the wall</h2>\n<p>Thanks to the reinforcement and tongue-and-groove joints, panel walls up to 6 metres high do not need coping or bond beams. That saves formwork, steel and labour.</p>\n<h2>Same performance as AAC blocks</h2>\n<p>Panels share the benefits of AAC: low weight, good thermal insulation, a fire rating of up to 4 hours and sound insulation of 43–45 dB.</p>\n<p>Use the AAC Calculator with the “AAC Panel” option to estimate how many panels your walls need.</p>"
+    }
+  ]
+}

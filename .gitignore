@@ -1,0 +1,4 @@
+# Each app has its own .gitignore; these are safety nets for the whole repo
+node_modules/
+
+.DS_Store
