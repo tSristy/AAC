@@ -48,7 +48,7 @@ const LAB_NAMES = {
 const tabsSx = {
     mb: 4,
     minHeight: 'unset',
-    '& .MuiTabs-flexContainer': { justifyContent: { md: 'center' } },
+    '& .MuiTabs-flexContainer': { gap: 1 },
     '& .MuiTab-root': {
         fontSize: '1.05rem',
         textTransform: 'none',
@@ -58,7 +58,9 @@ const tabsSx = {
         minHeight: 'unset',
         px: 2.5,
         py: 1,
-        mr: 1,
+        flex: { xs: '0 0 auto', md: '1 1 0' }, // equal-width tabs across the full width (scrolls on phones)
+        maxWidth: 'none',
+        whiteSpace: 'nowrap',
         borderRadius: 8,
         transition: 'all 0.2s ease',
         '&:hover': { backgroundColor: 'rgba(0, 0, 0, 0.04)', color: theme.palette.secondary.text },
@@ -150,7 +152,7 @@ export default function Reports({ items = null }) {
                             color: theme.palette.secondary.text,
                         }}
                     >
-                        Test Reports
+                        Technical Reports
                     </Typography>
 
                     <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center' }}>

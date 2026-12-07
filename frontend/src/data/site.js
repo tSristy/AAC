@@ -9,6 +9,10 @@ export const CONTACT = {
     whatsapp: '8801335118773',
 };
 
+export const SOCIAL = {
+    youtube: 'https://www.youtube.com/@GreatWallAACBlocksandPanels',
+};
+
 export const LOCATIONS = {
     headOffice: {
         label: 'Head Office',

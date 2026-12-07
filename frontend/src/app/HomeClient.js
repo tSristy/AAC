@@ -44,6 +44,8 @@ import imgNews2 from '../../public/server/News/new2.jpeg';
 import Image from "next/image";
 import NonStopCarousel from "@/components/ui/NonStopCarousel";
 import SliderCarousel from "@/components/ui/SliderCarousel";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import { SOCIAL } from "@/data/site";
 import { formatDisplayDate, avatarFor } from "@/lib/format";
 
 /* ------------------------------------------------------------------ */
@@ -454,6 +456,24 @@ export default function Home({ cms = null }) {
         <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550', textAlign: 'center', ...sectionTitleSx }}>Video Gallery</Typography>
 
         <SliderCarousel />
+
+        <Box sx={{ textAlign: 'center', mt: { xs: 3, md: 5 } }}>
+          <Button
+            variant="contained"
+            href={SOCIAL.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<YouTubeIcon />}
+            disableElevation
+            sx={{
+              borderRadius: 20, px: 3.5, py: 1.2, textTransform: 'none', fontSize: '1rem',
+              bgcolor: theme.palette.primary.main,
+              '&:hover': { bgcolor: theme.palette.footer.main },
+            }}
+          >
+            View all on YouTube
+          </Button>
+        </Box>
       </Box>
 
 

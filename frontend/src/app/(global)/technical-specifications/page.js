@@ -103,6 +103,7 @@ export default function TechnicalSpecificationsPage() {
                         mb: 4,
                         // borderBottom: `1px solid ${HAIRLINE}`,
                         minHeight: 'unset',
+                        '& .MuiTabs-flexContainer': { gap: 1 },
                         '& .MuiTab-root': {
                             fontSize: '1.1rem',
                             textTransform: 'none',
@@ -112,7 +113,9 @@ export default function TechnicalSpecificationsPage() {
                             minHeight: 'unset',
                             px: 2.5,
                             py: 1,
-                            mr: 1,
+                            flex: { xs: '0 0 auto', md: '1 1 0' }, // equal-width tabs across the full width (scrolls on phones)
+                            maxWidth: 'none',
+                            whiteSpace: 'nowrap',
                             borderRadius: 8,
                             transition: 'all 0.2s ease',
                             '&:hover': {

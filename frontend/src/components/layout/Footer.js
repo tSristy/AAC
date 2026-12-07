@@ -20,7 +20,7 @@ import YouTubeIcon from '@mui/icons-material/YouTube';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 import theme from '@/theme/theme';
-import { CONTACT } from '@/data/site';
+import { CONTACT, SOCIAL } from '@/data/site';
 
 const Footer = () => {
     const [posts, setPosts] = useState([]);
@@ -173,7 +173,7 @@ const Footer = () => {
                             </Button>
 
                             <Button
-                                href="https://www.youtube.com/@GreatWallAACBlocksandPanels"
+                                href={SOCIAL.youtube}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 startIcon={<YouTubeIcon />}

@@ -53,11 +53,11 @@ const productItems = [
 
 const resourceItems = [
     { name: 'Technical Specifications', path: '/technical-specifications' },
-    { name: 'Reports', path: '/reports' },
+    { name: 'Catalogue', path: '/catalogue' },
+    { name: 'Technical Reports', path: '/technical-reports' },
     { name: 'Calculator', path: '/calculator' },
     { name: 'Blog', path: '/blog' },
     { name: 'FAQ', path: '/faq' },
-    { name: 'Brochure', path: '/brochure' },
 ];
 
 export default function Navbar({ menuProducts = null }) {
