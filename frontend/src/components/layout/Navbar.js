@@ -53,8 +53,8 @@ const productItems = [
 
 const resourceItems = [
     { name: 'Technical Specifications', path: '/technical-specifications' },
-    { name: 'Catalogue', path: '/catalogue' },
-    { name: 'Technical Reports', path: '/technical-reports' },
+    { name: 'Catalog', path: '/catalog' },
+    { name: 'Technical Reports', path: '/reports' },
     { name: 'Calculator', path: '/calculator' },
     { name: 'Blog', path: '/blog' },
     { name: 'FAQ', path: '/faq' },

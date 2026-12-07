@@ -48,19 +48,16 @@ export const CALC_PRODUCTS = {
 // ── AAC Block: client's calculator sheet (AAC_Block_Calculator.xlsx) ──
 //   Blocks    = wall area (sq. ft.) ÷ 1.29           (shown rounded to whole pieces)
 //   CBM       = 0.6 × 0.2 × thickness (m) × blocks   (unrounded block count, as in the sheet)
-//   Adhesive  = wall area (sq. ft.) ÷ 2.5 kg          (same for every thickness)
 const BLOCK_SFT_PER_PIECE = 1.29;
-const BLOCK_ADHESIVE_SFT_PER_KG = 2.5;
 
-// ── AAC Panel: client's adhesive formula ──
-//   34 kg per 100 sq. ft. at the reference thickness of 100 mm, scaled by thickness:
-//   kg = 34 × (thickness ÷ 100) × (area ÷ 100)
-const PANEL_ADHESIVE_KG_PER_100_SFT = 34;
-const PANEL_ADHESIVE_REFERENCE_THICKNESS_MM = 100;
+// ── Block-Fix Adhesive: client's formula (Sohel Sir, 19 Nov 2026), used for BOTH blocks and panels ──
+//   Reference block 600 × 200 × 100 mm needs 34 kg per 100 sq. ft.
+//   For another thickness c′ (mm):  kg = 34 × (c′ ÷ 100) × (wall area sq. ft. ÷ 100)
+const ADHESIVE_KG_PER_100_SFT = 34;
+const ADHESIVE_REFERENCE_THICKNESS_MM = 100;
 
-export function adhesiveKg(productKey, wallAreaSft, thicknessMm) {
-    if (productKey === 'block') return wallAreaSft / BLOCK_ADHESIVE_SFT_PER_KG;
-    return PANEL_ADHESIVE_KG_PER_100_SFT * (thicknessMm / PANEL_ADHESIVE_REFERENCE_THICKNESS_MM) * (wallAreaSft / 100);
+export function adhesiveKg(wallAreaSft, thicknessMm) {
+    return ADHESIVE_KG_PER_100_SFT * (thicknessMm / ADHESIVE_REFERENCE_THICKNESS_MM) * (wallAreaSft / 100);
 }
 
 export function calculateMaterials(productKey, wallAreaSft, size) {
@@ -71,6 +68,6 @@ export function calculateMaterials(productKey, wallAreaSft, size) {
     return {
         count: Math.round(count),
         cbm: parseFloat(cbm.toFixed(3)),
-        adhesiveKg: parseFloat(adhesiveKg(productKey, wallAreaSft, Math.round(size.thickness * 1000)).toFixed(2)),
+        adhesiveKg: parseFloat(adhesiveKg(wallAreaSft, Math.round(size.thickness * 1000)).toFixed(2)),
     };
 }
