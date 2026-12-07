@@ -17,7 +17,7 @@ export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productN
 
     const powerMeshData = {
         id: 1,
-        name: "Great Wall Power Mesh",
+        name: "Power Mesh",
         img_url: blockProduct.src
     };
 
@@ -72,7 +72,7 @@ export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productN
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
-                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Great Wall Power Mesh"}</Typography>
+                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Power Mesh"}</Typography>
                         <Typography sx={{ fontSize: '1.5rem', mb: 3, color: theme.palette.primary.text, fontWeight: '450' }}>Invisible Structural Reinforcement & Crack Protection</Typography>
 
                         <Typography sx={{ fontSize: '1.1rem', mb: 3, color: theme.palette.primary.text, textAlign: 'justify', whiteSpace: 'pre-line', fontWeight: '400' }}>

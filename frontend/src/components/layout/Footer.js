@@ -153,7 +153,7 @@ const Footer = () => {
 
                         <Stack direction='column'>
                             <Button
-                                href="https://facebook.com/CharuCeramic"
+                                href="https://www.facebook.com/p/Great-Wall-AAC-Blocks-61584350425400/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 startIcon={<FacebookIcon />}
@@ -163,7 +163,7 @@ const Footer = () => {
                             </Button>
 
                             <Button
-                                href="https://instagram.com/charuceramic"
+                                href="https://www.instagram.com/aac.4xwall/?utm_source=ig_web_button_share_sheet"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 startIcon={<InstagramIcon />}
@@ -173,7 +173,7 @@ const Footer = () => {
                             </Button>
 
                             <Button
-                                href="https://www.youtube.com/@CharuCeramic"
+                                href="https://www.youtube.com/@GreatWallAACBlocksandPanels"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 startIcon={<YouTubeIcon />}

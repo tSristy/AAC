@@ -95,7 +95,7 @@ export default function AacBlocks({ cmsFeatures = null, cmsFaqs = null, productN
 
     const compareTableData = [
         { id: 1, parameter: "Material Composition", aacBlock: "Cement, Sand, Lime, Gypsum, Aluminum Paste", panels: "Cement, Sand, Lime, Gypsum, Aluminum Paste", redBricks: "Top Soil", concreteBlock: "Cement, Sand and Gravel" },
-        { id: 2, parameter: "Dry Density (kg/m³)", aacBlock: "650-750", panels: "550-650", redBricks: "1800-2000", concreteBlock: "2400-2500" },
+        { id: 2, parameter: "Dry Density (kg/m³)", aacBlock: "650-750", panels: "650-750", redBricks: "1800-2000", concreteBlock: "2400-2500" },
         { id: 3, parameter: "Compressive Strength (N/mm²)", aacBlock: "> 4.5", panels: "> 4.5", redBricks: "> 10", concreteBlock: "> 15" },
         { id: 4, parameter: "Water Absorption", aacBlock: "Low", panels: "Low", redBricks: "High", concreteBlock: "High" },
         { id: 5, parameter: "Thermal Conductivity (W/m·K)", aacBlock: "0.14", panels: "0.14", redBricks: "0.81", concreteBlock: "0.51" },
@@ -117,7 +117,7 @@ export default function AacBlocks({ cmsFeatures = null, cmsFaqs = null, productN
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
-                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Great Wall AAC Blocks"}</Typography>
+                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"AAC Blocks"}</Typography>
                         <Typography sx={{ fontSize: '1.5rem', mb: 3, color: theme.palette.primary.text, fontWeight: '450' }}>Redefining the Future of Sustainable Construction</Typography>
 
                         <Typography sx={{ fontSize: '1.1rem', mb: 3, color: theme.palette.primary.text, textAlign: 'justify', whiteSpace: 'pre-line', fontWeight: '400' }}>

@@ -90,7 +90,7 @@ export default function AacPanels({ cmsFeatures = null, cmsFaqs = null, productN
 
     const compareTableData = [
         { id: 1, parameter: "Material Composition", aacBlock: "Cement, Sand, Lime, Gypsum, Aluminum Paste", panels: "Cement, Sand, Lime, Gypsum, Aluminum Paste", redBricks: "Top Soil", concreteBlock: "Cement, Sand and Gravel" },
-        { id: 2, parameter: "Dry Density (kg/m³)", aacBlock: "650-750", panels: "550-650", redBricks: "1800-2000", concreteBlock: "2400-2500" },
+        { id: 2, parameter: "Dry Density (kg/m³)", aacBlock: "650-750", panels: "650-750", redBricks: "1800-2000", concreteBlock: "2400-2500" },
         { id: 3, parameter: "Compressive Strength (N/mm²)", aacBlock: "> 4.5", panels: "> 4.5", redBricks: "> 10", concreteBlock: "> 15" },
         { id: 4, parameter: "Water Absorption", aacBlock: "Low", panels: "Low", redBricks: "High", concreteBlock: "High" },
         { id: 5, parameter: "Thermal Conductivity (W/m·K)", aacBlock: "0.14", panels: "0.14", redBricks: "0.81", concreteBlock: "0.51" },
@@ -272,7 +272,7 @@ By integrating steel-reinforce AAC technology, Great wall offers a building mate
                                     {[
                                         {
                                             parameter: 'Density',
-                                            specification: '550-650 kg/m³'
+                                            specification: '650-750 kg/m³'
                                         },
                                         {
                                             parameter: 'Compressive Strength',
@@ -280,7 +280,7 @@ By integrating steel-reinforce AAC technology, Great wall offers a building mate
                                         },
                                         {
                                             parameter: 'Dry Shrinkage',
-                                            specification: '<0.04%'
+                                            specification: '<0.02%'
                                         },
                                         {
                                             parameter: 'Thermal Conductivity',

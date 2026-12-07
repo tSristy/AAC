@@ -94,18 +94,6 @@ export default function AacCalculator({ defaultProduct = 'block', showProductSel
                         </Row>
                     )}
 
-                    <Row label="Wall Area (SFT)">
-                        <TextField
-                            fullWidth
-                            type="number"
-                            value={wallArea}
-                            onChange={(e) => setWallArea(e.target.value)}
-                            placeholder="Enter area in SFT"
-                            slotProps={{ htmlInput: { min: 0 } }}
-                            sx={fieldSx}
-                        />
-                    </Row>
-
                     <Row label={`Size of ${productKey === 'panel' ? 'Panel' : 'Block'}`} mb={4}>
                         <Autocomplete
                             fullWidth
@@ -116,6 +104,18 @@ export default function AacCalculator({ defaultProduct = 'block', showProductSel
                             onChange={(_, v) => setSize(v)}
                             sx={fieldSx}
                             renderInput={(params) => <TextField {...params} placeholder={`Select ${product.label.toLowerCase()} size`} />}
+                        />
+                    </Row>
+
+                    <Row label="Wall Area (SFT)">
+                        <TextField
+                            fullWidth
+                            type="number"
+                            value={wallArea}
+                            onChange={(e) => setWallArea(e.target.value)}
+                            placeholder="Enter area in SFT"
+                            slotProps={{ htmlInput: { min: 0 } }}
+                            sx={fieldSx}
                         />
                     </Row>
 

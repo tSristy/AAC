@@ -21,7 +21,7 @@ export default function BlockFixAdhesive({ cmsFeatures = null, cmsFaqs = null, p
 
     const adhesiveData = {
         id: 1,
-        name: "Great Wall Block Fix Adhesive",
+        name: "Block Fix Adhesive",
         img_url: blockProduct.src
     };
 
@@ -46,7 +46,7 @@ export default function BlockFixAdhesive({ cmsFeatures = null, cmsFaqs = null, p
     id: 4,
     icon: icon4.src,
     title: "High Coverage & Efficiency",
-    description: "A single 25 kg bag covers 50–60 sq. ft. at 3–5 mm thickness, offering high-volume yield and consistent quality."
+    description: "A single 25 kg bag covers 60-65 sq. ft. at 3–5 mm thickness, offering high-volume yield and consistent quality."
   },
   { id: 5,
     icon: icon5.src,
@@ -90,7 +90,7 @@ export default function BlockFixAdhesive({ cmsFeatures = null, cmsFaqs = null, p
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
-                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Great Wall Block Fix Adhesive"}</Typography>
+                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Block Fix Adhesive"}</Typography>
                         <Typography sx={{ fontSize: '1.5rem', mb: 3, color: theme.palette.primary.text, fontWeight: '450' }}>High-Performance Polymer-Modified Thin-Bed Mortar</Typography>
 
                         <Typography sx={{ fontSize: '1.1rem', mb: 3, color: theme.palette.primary.text, textAlign: 'justify', whiteSpace: 'pre-line', fontWeight: '400' }}>
@@ -245,11 +245,11 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                         {[
                             {
                                 parameter: 'Composition',
-                                specification: 'Cement, Lime Stone, Processed Sand, Chemical Additives'
+                                specification: 'Cement, Lime Stone, Quartz sand, Chemical Additives'
                             },
                             {
                                 parameter: 'Aggregate Size',
-                                specification: '0-4 mm Processed Sand'
+                                specification: '0-4 mm Quartz Sand'
                             },
                             {
                                 parameter: 'Appearance',
@@ -257,7 +257,7 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                             },
                             {
                                 parameter: 'Mixing Ratio',
-                                specification: '4.5 ltr water per 25 kg bag'
+                                specification: '5~5.5 ltr water per 25 kg bag'
                             },
                             {
                                 parameter: 'Density (Wet)',
@@ -265,11 +265,11 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                             },
                             {
                                 parameter: 'Compressive Strength (3-Day)',
-                                specification: '16.97 N/mm²'
+                                specification: '2400+ psi'
                             },
                             {
                                 parameter: 'Compressive Strength (7-Day)',
-                                specification: '25.15 N/mm²'
+                                specification: '3600+ psi'
                             },
                             {
                                 parameter: 'Working Time',
@@ -281,7 +281,7 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                             },
                             {
                                 parameter: 'Coverage',
-                                specification: '~50-60 sq. ft. per 25 kg bag at 3mm thickness'
+                                specification: '~60-65 sq. ft. per 25 kg bag at 3~5mm thickness'
                             },
                             {
                                 parameter: 'Shelf Life',

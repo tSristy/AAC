@@ -7,7 +7,7 @@ const SFT_PER_M2 = 10.7639;
 export const BLOCK_LENGTH_MM = 600;
 export const BLOCK_HEIGHT_MM = 200;
 // 75 mm comes from the client's calculator sheet; 240 mm was added on request.
-export const BLOCK_THICKNESSES_MM = [75, 100, 110, 120, 150, 200, 240, 250, 300];
+export const BLOCK_THICKNESSES_MM = [100, 110, 120, 150, 200, 240, 250, 300];
 
 // AAC Panels: 3000 mm (L) x 600 mm (W) x thickness
 export const PANEL_LENGTH_MM = 3000;
