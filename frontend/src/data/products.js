@@ -47,7 +47,7 @@ export const CALC_PRODUCTS = {
 
 // ── AAC Block: client's calculator sheet (AAC_Block_Calculator.xlsx) ──
 //   Blocks    = wall area (sq. ft.) ÷ 1.29           (shown rounded to whole pieces)
-//   CBM       = 0.6 × 0.2 × thickness (m) × blocks   (unrounded block count, as in the sheet)
+//   CBM       = 0.6 × 0.2 × thickness (m) × blocks   (whole pieces, as shown on screen – client request)
 const BLOCK_SFT_PER_PIECE = 1.29;
 
 // ── Block-Fix Adhesive: client's formula (Sohel Sir, 19 Nov 2026), used for BOTH blocks and panels ──
@@ -63,11 +63,12 @@ export function adhesiveKg(wallAreaSft, thicknessMm) {
 export function calculateMaterials(productKey, wallAreaSft, size) {
     const product = CALC_PRODUCTS[productKey];
     const faceAreaSft = productKey === 'block' ? BLOCK_SFT_PER_PIECE : product.faceAreaM2 * SFT_PER_M2;
-    const count = wallAreaSft / faceAreaSft;
+    // CBM is worked out from the whole number of pieces the customer actually buys
+    const count = Math.round(wallAreaSft / faceAreaSft);
     const cbm = product.faceAreaM2 * size.thickness * count;
     return {
-        count: Math.round(count),
+        count,
         cbm: parseFloat(cbm.toFixed(3)),
-        adhesiveKg: parseFloat(adhesiveKg(wallAreaSft, Math.round(size.thickness * 1000)).toFixed(2)),
+        adhesiveKg: parseFloat(adhesiveKg(wallAreaSft, Math.round(size.thickness * 1000)).toFixed(3)),
     };
 }

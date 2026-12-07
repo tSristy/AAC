@@ -160,9 +160,9 @@ export default function AacCalculator({ defaultProduct = 'block', showProductSel
                                 </Typography>
                                 <Stack spacing={2}>
                                     <ResultCard label={`${resultProduct.unit} in Numbers`} value={`${result.count} Pcs`} />
-                                    <ResultCard label={`${resultProduct.unit} in CBM`} value={`${result.cbm} m³`} />
+                                    <ResultCard label={`${resultProduct.unit} in CBM`} value={`${result.cbm.toFixed(3)} m³`} />
                                     {result.adhesiveKg !== null && (
-                                        <ResultCard label="Block Fix Adhesive" value={`${result.adhesiveKg} Kg.`} />
+                                        <ResultCard label="Block Fix Adhesive" value={`${result.adhesiveKg.toFixed(3)} Kg.`} />
                                     )}
                                 </Stack>
                             </>
