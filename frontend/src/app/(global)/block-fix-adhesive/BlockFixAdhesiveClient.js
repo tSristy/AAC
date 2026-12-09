@@ -247,10 +247,10 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                                 parameter: 'Composition',
                                 specification: 'Cement, Lime Stone, Quartz sand, Chemical Additives'
                             },
-                            {
-                                parameter: 'Aggregate Size',
-                                specification: '0-4 mm Quartz Sand'
-                            },
+                            // {
+                            //     parameter: 'Aggregate Size',
+                            //     specification: '0-4 mm Quartz Sand'
+                            // },
                             {
                                 parameter: 'Appearance',
                                 specification: 'Grey Granular Powder'
@@ -265,11 +265,11 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                             },
                             {
                                 parameter: 'Compressive Strength (3-Day)',
-                                specification: '2400+ psi'
+                                specification: '2400 psi'
                             },
                             {
                                 parameter: 'Compressive Strength (7-Day)',
-                                specification: '3600+ psi'
+                                specification: '3600 psi'
                             },
                             {
                                 parameter: 'Working Time',
