@@ -24,7 +24,7 @@ export default function BannerCarousel({ children }) {
     }, }}>
       <Swiper
         modules={[Autoplay, Pagination]}
-        autoplay={{ delay: 5000 }}
+        autoplay={{ delay: 9000, pauseOnMouseEnter: true, disableOnInteraction: false }} // 9 s per banner so visitors can read it
         pagination={{ clickable: true }}
         style={{ height: '100%' }}
       >

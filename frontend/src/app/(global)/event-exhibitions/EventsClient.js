@@ -32,7 +32,7 @@ export default function EventExhibitionsPage({ items = null }) {
 
     // Events from the CMS (admin → News & Events); built-in list if the CMS is unavailable
     const eventList = items
-        ? items.map((n) => ({ id: n.id, slug: n.slug, title: n.title, date: n.dateText || formatDisplayDate(n.publishedAt), location: n.location, featured_image: n.featuredImage }))
+        ? items.map((n) => ({ id: n.id, slug: n.slug, title: n.title, date: n.dateText || formatDisplayDate(n.publishedAt), location: n.location, summary: n.excerpt, featured_image: n.featuredImage }))
         : defaultEventList;
 
 
@@ -82,6 +82,16 @@ export default function EventExhibitionsPage({ items = null }) {
 
                                             <Typography sx={{ mt: 2, fontSize: '0.9rem', color: '#666' }}>{event.date} | {event.location}</Typography>
                                             <Typography variant='h6' sx={{ color: theme.palette.primary.text, fontWeight: '600', fontSize: { xs: '1.05rem', md: '1.25rem' } }}>{event.title}</Typography>
+                                            {event.summary && (
+                                                <Typography
+                                                    sx={{
+                                                        mt: 1, color: '#555', fontSize: '0.95rem', lineHeight: 1.6, textAlign: 'justify',
+                                                        display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                                                    }}
+                                                >
+                                                    {event.summary}
+                                                </Typography>
+                                            )}
                                             <Typography sx={{ cursor: 'pointer', fontSize: { xs: '1rem', md: '1.1rem' }, mt: 2, color: theme.palette.primary.main }} onClick={() => router.push(event.slug ? `/event-exhibitions/${event.slug}` : `/event-exhibitions`)}>
                                                 Read more
                                             </Typography>

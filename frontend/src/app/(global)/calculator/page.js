@@ -20,7 +20,7 @@ export default function CalculatorPage() {
                     AAC Calculator
                 </Typography>
 
-                <AacCalculator defaultProduct="block" showProductSelect />
+                <AacCalculator defaultProduct="block" showProductSelect={false} />
             </Container>
         </Box>
     );

@@ -24,9 +24,8 @@ export const LOCATIONS = {
     factory: {
         label: 'Factory',
         address: 'Kholapara, Kaliganj, Gazipur, Bangladesh',
-        // Area-level map. For an exact pin: open the factory in Google Maps on a computer →
-        // Share → "Embed a map" → copy the src="…" link and paste it here.
-        mapEmbed: 'https://maps.google.com/maps?q=Kholapara%2C%20Kaliganj%2C%20Gazipur%2C%20Bangladesh&z=14&output=embed',
+        // Pin on "Great Wall AAC Plant, Kaliganj" (Plus Code 7MMGWJW7+GRQ, from the client's Google Maps link)
+        mapEmbed: 'https://maps.google.com/maps?q=23.946337,90.614609&z=16&output=embed',
         // Exact factory location (shared by the client)
         directions: 'https://maps.app.goo.gl/jh4cJb368kbzfDQJ8',
     },

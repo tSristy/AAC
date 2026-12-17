@@ -34,6 +34,7 @@ export default async function NewsDetailPage({ params }) {
             meta={meta}
             image={item.featuredImage}
             html={html}
+            justify
             related={related}
             relatedTitle="More events & news"
             relatedHref="/event-exhibitions"

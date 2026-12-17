@@ -29,7 +29,7 @@ export const richTextSx = {
     '& code': { bgcolor: '#f3f3f3', px: 0.75, borderRadius: 1, fontSize: '0.9em' },
 };
 
-export default function ArticleView({ backHref, backLabel, eyebrow, title, meta, image, imageFit = 'cover', html, related = [], relatedTitle, relatedHref, children }) {
+export default function ArticleView({ backHref, backLabel, eyebrow, title, meta, image, imageFit = 'cover', html, justify = false, related = [], relatedTitle, relatedHref, children }) {
     return (
         <Box sx={{ bgcolor: 'white', pt: { xs: 10, md: 12 }, pb: 8 }}>
             <Container maxWidth="md">
@@ -49,7 +49,7 @@ export default function ArticleView({ backHref, backLabel, eyebrow, title, meta,
                     </Box>
                 )}
 
-                {html ? <Box component="article" sx={richTextSx} dangerouslySetInnerHTML={{ __html: html }} /> : null}
+                {html ? <Box component="article" sx={justify ? { ...richTextSx, '& p, & li': { textAlign: 'justify' } } : richTextSx} dangerouslySetInnerHTML={{ __html: html }} /> : null}
                 {children}
 
                 {related.length > 0 && (
