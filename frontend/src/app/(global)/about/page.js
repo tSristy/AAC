@@ -31,7 +31,7 @@ const quickFacts = [
   { icon: <LocationOnIcon fontSize="medium" />, label: 'Plant location', value: 'Kholapara, Kaliganj, Gazipur, Bangladesh' },
   { icon: <PrecisionManufacturingIcon fontSize="medium" />, label: 'Annual capacity', value: '~220,000 CBM' },
   { icon: <ScienceIcon fontSize="medium" />, label: 'Product engineering', value: 'Swedish-innovation, Chinese technology' },
-  { icon: <VerifiedIcon fontSize="medium" />, label: 'Standards followed', value: 'ASTM International' },
+  { icon: <VerifiedIcon fontSize="medium" />, label: 'Standards followed', value: 'International Standards' },
 ];
 
 const journeyMilestones = [
@@ -52,19 +52,13 @@ const journeyMilestones = [
     title: 'Great Wall AAC Block & Panels',
     description:
       'Entry into Autoclaved Aerated Concrete, with a dedicated plant in Kholapara, Kaliganj, Gazipur built on Swedish product engineering and Chinese manufacturing technology.',
-  },
-  {
-    year: 'Ongoing',
-    title: 'Diversifying the group',
-    description:
-      'Expansion into Pre-Engineered Buildings (Great Wall Steel), marine & dredging services (Great Wall Ships & Dredgers), battery manufacturing for automotive, solar, IPS and EV (Great Wall Hi-Tech), and packaging (Great Wall Printing & Packaging).',
-  },
+  }
 ];
 
 const highlights = [
   { stat: '~220,000 CBM', label: 'Annual production capacity' },
   { stat: '3 institutions', label: 'Independently tested by BUET, MIST & BCSIR' },
-  { stat: 'ASTM', label: 'Manufactured to ASTM International standards' },
+  { stat: 'International', label: 'Manufactured to International standards' },
   { stat: '6 companies', label: 'Backed by the Great Wall group, since 2006' },
 ];
 
