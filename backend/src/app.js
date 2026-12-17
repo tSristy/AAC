@@ -14,6 +14,21 @@ app.use(helmet({
     contentSecurityPolicy: false, // JSON API – no HTML served
 }));
 
+// Uploaded files. On cPanel, Apache usually serves /public directly; this is the fallback.
+app.use('/uploads', express.static(config.uploadDir, {
+    maxAge: '365d', // file names are random, so they can be cached forever
+    immutable: true,
+    index: false,
+    fallthrough: false,
+    setHeaders(res, filePath) {
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        // Public files: same answer for every site, so caches (Cloudflare/LiteSpeed) can't serve a copy
+        // without this header. Lets the website read PDFs to draw their preview thumbnails.
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        if (filePath.endsWith('.pdf')) res.setHeader('Content-Disposition', 'inline');
+    },
+}));
+
 app.use(cors({
     origin(origin, cb) {
         // Allow same-origin / server-to-server requests (no Origin header) and the website(s).
@@ -29,17 +44,7 @@ app.use(cors({
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
-// Uploaded files. On cPanel, Apache usually serves /public directly; this is the fallback.
-app.use('/uploads', express.static(config.uploadDir, {
-    maxAge: '365d', // file names are random, so they can be cached forever
-    immutable: true,
-    index: false,
-    fallthrough: false,
-    setHeaders(res, filePath) {
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-        if (filePath.endsWith('.pdf')) res.setHeader('Content-Disposition', 'inline');
-    },
-}));
+
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', require('./routes/auth'));
