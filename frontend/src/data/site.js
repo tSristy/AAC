@@ -24,8 +24,9 @@ export const LOCATIONS = {
     factory: {
         label: 'Factory',
         address: 'Kholapara, Kaliganj, Gazipur, Bangladesh',
-        // Pin on "Great Wall AAC Plant, Kaliganj" (Plus Code 7MMGWJW7+GRQ, from the client's Google Maps link)
-        mapEmbed: 'https://maps.google.com/maps?q=23.946337,90.614609&z=16&output=embed',
+        // Google place "Great Wall AAC Plant" (from the client's Google Maps link) – shows the pin + "Open in Maps" card
+        mapEmbed:
+            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d90.614609!3d23.946337!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x37543300099e47d3%3A0xc924dd65cba8c8a3!2sGreat%20Wall%20AAC%20Plant!5e0!3m2!1sen!2sbd!4v1797472481535!5m2!1sen!2sbd',
         // Exact factory location (shared by the client)
         directions: 'https://maps.app.goo.gl/jh4cJb368kbzfDQJ8',
     },
