@@ -1,7 +1,6 @@
 'use client';
 // Browser-side client for the CMS API (admin panel only).
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');
-
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
 export class ApiError extends Error {
     constructor(message, status, fields) {
         super(message);
