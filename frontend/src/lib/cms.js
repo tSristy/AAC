@@ -11,6 +11,16 @@ import 'server-only';
 const API_URL = (process.env.CMS_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');
 const REVALIDATE_SECONDS = 300;
 
+// The API stores uploads as "/uploads/...". Browsers need the full API address,
+// otherwise they request the same path on the website and get a 404.
+const PUBLIC_API_URL = (process.env.NEXT_PUBLIC_API_URL || API_URL).replace(/\/$/, '');
+const absoluteUploads = (value) => {
+    if (typeof value === 'string') return value.startsWith('/uploads/') ? `${PUBLIC_API_URL}${value}` : value;
+    if (Array.isArray(value)) return value.map(absoluteUploads);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, absoluteUploads(v)]));
+    return value;
+};
+
 async function get(path, tags) {
     try {
         const res = await fetch(`${API_URL}/api/public${path}`, {
@@ -19,7 +29,7 @@ async function get(path, tags) {
         });
         if (res.status === 404) return { notFound: true };
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return await res.json();
+        return absoluteUploads(await res.json());
     } catch (err) {
         if (process.env.NODE_ENV !== 'production' || process.env.CMS_DEBUG) {
             console.warn(`[cms] ${path} unavailable – using built-in content (${err.message})`);
