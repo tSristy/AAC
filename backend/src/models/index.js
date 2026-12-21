@@ -32,6 +32,7 @@ const SectionImage = sequelize.define('SectionImage', {
     section: { type: DataTypes.ENUM('electric', 'whoWeAre', 'aboutBanner'), allowNull: false },
     title: str(200),
     image: { type: DataTypes.STRING(500), allowNull: false },
+    sortOrder: order(),
     isActive: bool(true),
 }, { tableName: 'section_images' });
 
