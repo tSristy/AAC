@@ -31,10 +31,6 @@ import logoW from '../../../public/logo_white.png';
 import theme from '@/theme/theme';
 import { CONTACT } from '@/data/site';
 
-import blockProductHover from '../../../public/server/menuP1.png';
-import panelProductHover from '../../../public/server/menuP2.png';
-import adhesiveProductHover from '../../../public/server/menuP3.png';
-import mortarProductHover from '../../../public/server/menuP4.png';
 
 const navItems = [
     { code: 'H01', name: 'Home', path: '/' },
@@ -45,10 +41,10 @@ const navItems = [
 ];
 
 const productItems = [
-    { name: 'AAC Blocks', path: '/aac-blocks', img_url: blockProductHover.src },
-    { name: 'AAC Panels', path: '/aac-panels', img_url: panelProductHover.src },
-    { name: 'Block-Fix Adhesive', path: '/block-fix-adhesive', img_url: adhesiveProductHover.src },
-    { name: 'Power-Mash', path: '/power-mash', img_url: mortarProductHover.src },
+    { name: 'AAC Blocks', path: '/aac-blocks', img_url: null },
+    { name: 'AAC Panels', path: '/aac-panels', img_url: null },
+    { name: 'Block-Fix Adhesive', path: '/block-fix-adhesive', img_url: null },
+    { name: 'Power-Mash', path: '/power-mash', img_url: null },
 ];
 
 const resourceItems = [
@@ -108,13 +104,13 @@ export default function Navbar({ menuProducts = null }) {
         >
             <Container maxWidth="xl">
                 <Toolbar disableGutters sx={{ px: 2 }}>
-                    <Box sx={{ height: '40px', width: { md: '50px', lg: 'auto' }, flexGrow: 1, display: 'flex', alignItems: 'center' }}>
+                    <Box sx={{ height: '55px', width: { md: '65px', lg: 'auto' }, flexGrow: 1, display: 'flex', alignItems: 'center' }}>
                         <Link href="/">
                             <Image
                                 loading="eager"
                                 src={isScrolled || !isHome ? logo : logoW}
                                 alt="Great_Wall_Logo"
-                                height={65}
+                                height={80}
                             />
                         </Link>
                     </Box>

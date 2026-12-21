@@ -9,7 +9,7 @@ import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { api } from '../api';
 import { A } from './AdminShell';
-import { ImageField, PdfField } from './fields/UploadFields';
+import { ImageField, PdfField, VideoField } from './fields/UploadFields';
 import RichTextEditor from './fields/RichTextEditor';
 
 const inputSx = { '& .MuiOutlinedInput-root': { borderRadius: '10px', bgcolor: 'white' } };
@@ -60,7 +60,65 @@ function ProductSelect({ field, value, onChange, error }) {
     );
 }
 
+// Child rows shown as a table (used for technical specifications): one line per row, cells are the inputs.
+function TableChildrenField({ field, value = [], onChange, errors, prefix }) {
+    const items = value || [];
+    const update = (i, patch) => onChange(items.map((it, j) => (j === i ? { ...it, ...patch } : it)));
+    const remove = (i) => onChange(items.filter((_, j) => j !== i));
+    const move = (i, dir) => {
+        const next = [...items];
+        const [it] = next.splice(i, 1);
+        next.splice(i + dir, 0, it);
+        onChange(next);
+    };
+    const cols = '48px 1fr 1fr 120px';
+
+    return (
+        <Box sx={{ border: `1px solid ${A.border}`, borderRadius: '12px', overflow: 'hidden', bgcolor: 'white' }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: cols, gap: 1.5, px: 2, py: 1.25, bgcolor: '#eef3f0', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: A.text }}>
+                <span>#</span>
+                {field.fields.map((f) => <span key={f.name}>{f.label}</span>)}
+                <span style={{ textAlign: 'right' }}>Actions</span>
+            </Box>
+
+            {items.length === 0 && (
+                <Typography sx={{ px: 2, py: 2, color: A.muted, fontSize: '0.9rem' }}>No {field.itemLabel.toLowerCase()}s yet. Click “Add” below.</Typography>
+            )}
+
+            {items.map((item, i) => (
+                <Box
+                    key={item.id || `new-${i}`}
+                    sx={{ display: 'grid', gridTemplateColumns: cols, gap: 1.5, alignItems: 'center', px: 2, py: 1.25, borderTop: `1px solid ${A.border}`, '&:hover': { bgcolor: '#fbfcfb' } }}
+                >
+                    <Typography sx={{ color: A.muted, fontSize: '0.9rem' }}>{i + 1}</Typography>
+                    {field.fields.map((f) => (
+                        <FieldInput
+                            key={f.name}
+                            field={{ ...f, label: undefined, required: false }}
+                            value={item[f.name]}
+                            onChange={(v) => update(i, { [f.name]: v })}
+                            error={errors[`${prefix}.${i}.${f.name}`]}
+                        />
+                    ))}
+                    <Stack direction="row" spacing={0.25} sx={{ justifyContent: 'flex-end' }}>
+                        <Tooltip title="Move up"><span><IconButton size="small" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up"><ArrowUpwardIcon fontSize="small" /></IconButton></span></Tooltip>
+                        <Tooltip title="Move down"><span><IconButton size="small" disabled={i === items.length - 1} onClick={() => move(i, 1)} aria-label="Move down"><ArrowDownwardIcon fontSize="small" /></IconButton></span></Tooltip>
+                        <Tooltip title="Remove row"><IconButton size="small" onClick={() => remove(i)} aria-label="Remove row"><DeleteOutlinedIcon fontSize="small" /></IconButton></Tooltip>
+                    </Stack>
+                </Box>
+            ))}
+
+            <Box sx={{ px: 2, py: 1.5, borderTop: `1px solid ${A.border}`, bgcolor: '#fbfcfb' }}>
+                <Button startIcon={<AddIcon />} onClick={() => onChange([...items, {}])} variant="outlined" sx={{ borderRadius: '10px', textTransform: 'none' }}>
+                    Add {field.itemLabel.toLowerCase()}
+                </Button>
+            </Box>
+        </Box>
+    );
+}
+
 function ChildrenField({ field, value = [], onChange, errors, prefix }) {
+    if (field.layout === 'table') return <TableChildrenField field={field} value={value} onChange={onChange} errors={errors} prefix={prefix} />;
     const items = value || [];
     const update = (i, patch) => onChange(items.map((it, j) => (j === i ? { ...it, ...patch } : it)));
     const remove = (i) => onChange(items.filter((_, j) => j !== i));
@@ -128,6 +186,20 @@ export function FieldInput({ field, value, onChange, error, errors = {} }) {
             return <AutocompleteField field={field} value={value} onChange={onChange} error={error} />;
         case 'product':
             return <ProductSelect field={field} value={value} onChange={onChange} error={error} />;
+        case 'view':
+            // Read-only details (e.g. what an applicant typed on the website)
+            return <TextField {...common} required={false} multiline={Boolean(field.multiline)} minRows={field.multiline ? 4 : undefined} value={value ?? ''} error={false} helperText={undefined} slotProps={{ input: { readOnly: true } }} />;
+        case 'link':
+            return (
+                <Box>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>{field.label}</Typography>
+                    {value ? (
+                        <a href={value} target="_blank" rel="noopener noreferrer" style={{ color: '#187b3d', fontWeight: 600 }}>{field.linkText || 'Open file'}</a>
+                    ) : (
+                        <Typography variant="body2" color="text.secondary">Not provided</Typography>
+                    )}
+                </Box>
+            );
         case 'switch':
             return (
                 <Box>
@@ -143,6 +215,8 @@ export function FieldInput({ field, value, onChange, error, errors = {} }) {
             return <ImageField {...field} value={value} onChange={onChange} error={error} />;
         case 'pdf':
             return <PdfField {...field} value={value} onChange={onChange} error={error} />;
+        case 'video':
+            return <VideoField {...field} value={value} onChange={onChange} error={error} />;
         case 'richtext':
             return <RichTextEditor label={field.label} value={value} onChange={onChange} error={error} help={field.help} />;
         case 'children':

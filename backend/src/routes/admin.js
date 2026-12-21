@@ -4,7 +4,7 @@ const ExcelJS = require('exceljs');
 const resources = require('../resources');
 const M = require('../models');
 const { requireAdmin, requireAjaxHeader } = require('../middleware/auth');
-const { uploadMiddleware, saveImage, savePdf, UploadError, PRESETS } = require('../lib/upload');
+const { uploadMiddleware, saveImage, savePdf, saveVideo, UploadError, PRESETS } = require('../lib/upload');
 const { coerce, serialize } = require('../lib/crud');
 const { uniqueSlug, revalidate } = require('../lib/helpers');
 
@@ -31,9 +31,11 @@ router.post('/upload', (req, res, next) => {
                 throw new UploadError(msg);
             }
             if (!req.file) throw new UploadError('Choose a file to upload.');
-            const kind = req.query.kind === 'pdf' ? 'pdf' : 'image';
+            const kind = ['pdf', 'video'].includes(req.query.kind) ? req.query.kind : 'image';
             const preset = PRESETS[req.query.preset] ? req.query.preset : 'large';
-            const saved = kind === 'pdf' ? await savePdf(req.file) : await saveImage(req.file, preset);
+            const saved = kind === 'pdf' ? await savePdf(req.file)
+                : kind === 'video' ? await saveVideo(req.file)
+                    : await saveImage(req.file, preset);
             res.status(201).json(serialize(saved));
         } catch (e) {
             next(e);

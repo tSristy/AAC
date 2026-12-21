@@ -4,70 +4,62 @@ import { Box, Container, TableContainer, Grid, Stack, Table, TableBody, TableCel
 import theme from '@/theme/theme';
 import ProductFAQ from '@/components/ui/ProductFAQ';
 
-import blockProduct from '../../../../public/server/pFix.png';
 
-import icon1 from '../../../../public/server/fixIcon/icon1.png';
-import icon2 from '../../../../public/server/fixIcon/icon2.png';
-import icon3 from '../../../../public/server/fixIcon/icon3.png';
-import icon4 from '../../../../public/server/fixIcon/icon4.png';
-import icon5 from '../../../../public/server/fixIcon/icon5.png';
-import icon6 from '../../../../public/server/fixIcon/icon6.png';
-import icon7 from '../../../../public/server/fixIcon/icon7.png';
-import icon8 from '../../../../public/server/fixIcon/icon8.png';
 
-export default function BlockFixAdhesive({ cmsFeatures = null, cmsFaqs = null, productName = null }) {
+import SpecTable from '@/components/ui/SpecTable';
+export default function BlockFixAdhesive({ cmsFeatures = null, cmsFaqs = null, cmsSpecs = null, productName = null, productImage = null }) {
 
     const [featureHover, setFeatureHover] = useState(null);
 
     const adhesiveData = {
         id: 1,
         name: "Block Fix Adhesive",
-        img_url: blockProduct.src
+        img_url: productImage
     };
 
     const defaultAdhesiveFeatures = [
   { id: 1,
-    icon: icon1.src,
+    icon: null,
     title: "High Bond Strength",
     description: "Delivers exceptional load-bearing capacity with special polymers, providing adhesive strength exceeding 0.41 MPa for superior structural stability."
   },
   { id: 2,
-    icon: icon2.src,
+    icon: null,
     title: "No Shrinkage Cracks & Water Resistance",
     description: "Prevents water seepage, percolation, and shrinkage cracks while ensuring precise wall leveling and long-lasting moisture protection."
   },
   {
     id: 3,
-    icon: icon3.src,
+    icon: null,
     title: "Self-Curing Technology",
     description: "Advanced water-retention polymers eliminate the need for post-application water curing, saving labor, time, and water."
   },
   {
     id: 4,
-    icon: icon4.src,
+    icon: null,
     title: "High Coverage & Efficiency",
     description: "A single 25 kg bag covers 60-65 sq. ft. at 3–5 mm thickness, offering high-volume yield and consistent quality."
   },
   { id: 5,
-    icon: icon5.src,
+    icon: null,
     title: "Optimal Thermal Insulation",
     description: "Ultra-thin joints minimize thermal bridging across block walls, improving insulation and overall building energy efficiency."
   },
   {
     id: 6,
-    icon: icon6.src,
+    icon: null,
     title: "High Impact Resistance",
     description: "Designed to absorb physical stress and vibration, making it suitable for demanding interior and exterior applications."
   },
   {
     id: 7,
-    icon: icon7.src,
+    icon: null,
     title: "Pre-Mixed Convenience",
     description: "Factory-blended and ready to use. Simply add clean water on-site for faster preparation compared to conventional mortar."
   },
   {
     id: 8,
-    icon: icon8.src,
+    icon: null,
     title: "Zero Site Wastage",
     description: "Easy mixing and quick application reduce labor costs and material waste, maximizing overall cost efficiency on the job site."
   }
@@ -86,7 +78,7 @@ export default function BlockFixAdhesive({ cmsFeatures = null, cmsFaqs = null, p
             <Box sx={{ py: 5, px: 5 }}>
                 <Grid container spacing={10}>
                     <Grid size={{ xs: 12, sm: 6, md: 5 }}>
-                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: `url(${adhesiveData.img_url})`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
+                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: adhesiveData.img_url ? `url(${adhesiveData.img_url})` : 'none', backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
@@ -144,7 +136,7 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
                                         }
                                     }}
                                 >
-                                    <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px', flexShrink: 0 }} />
+                                    {feature.icon && <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px', flexShrink: 0 }} />}
                                     <Box sx={{ width: '100%' }}>
                                         <Typography variant='h6' sx={{ fontWeight: '500', mb: 1 }}>
                                             {feature.title}
@@ -183,169 +175,7 @@ Applied in ultra-thin layers of 3–5 mm, Great Wall Block Fix Adhesive eliminat
     </Typography>
 
     <Container maxWidth="lg">
-        <Box
-            sx={{
-                backgroundColor: 'white',
-                p: { xs: 1.5, sm: 3, md: 5 },
-                borderRadius: 2,
-                boxShadow: 3
-            }}
-        >
-            <TableContainer
-                sx={{
-                    border: `1px solid ${theme.palette.divider}`,
-                    borderRadius: 2,
-                    overflowX: 'auto'
-                }}
-            >
-                <Table
-                    aria-label="technical-specification-table"
-                    sx={{
-                        minWidth: { xs: 450, sm: 550 },
-                        width: '100%'
-                    }}
-                >
-                    <TableHead>
-                        <TableRow
-                            sx={{
-                                bgcolor: theme.palette.action.hover
-                            }}
-                        >
-                            <TableCell align="left" sx={{ width: '50%' }}>
-                                <Typography
-                                    sx={{
-                                        fontWeight: 700,
-                                        fontSize: {
-                                            xs: '0.85rem',
-                                            sm: '1.1rem'
-                                        }
-                                    }}
-                                >
-                                    PARAMETERS
-                                </Typography>
-                            </TableCell>
-
-                            <TableCell align="left">
-                                <Typography
-                                    sx={{
-                                        fontWeight: 700,
-                                        fontSize: {
-                                            xs: '0.85rem',
-                                            sm: '1.1rem'
-                                        }
-                                    }}
-                                >
-                                    SPECIFICATIONS
-                                </Typography>
-                            </TableCell>
-                        </TableRow>
-                    </TableHead>
-
-                    <TableBody>
-                        {[
-                            {
-                                parameter: 'Composition',
-                                specification: 'Cement, Lime Stone, Quartz sand, Chemical Additives'
-                            },
-                            // {
-                            //     parameter: 'Aggregate Size',
-                            //     specification: '0-4 mm Quartz Sand'
-                            // },
-                            {
-                                parameter: 'Appearance',
-                                specification: 'Grey Granular Powder'
-                            },
-                            {
-                                parameter: 'Mixing Ratio',
-                                specification: '5~5.5 ltr water per 25 kg bag'
-                            },
-                            {
-                                parameter: 'Density (Wet)',
-                                specification: '1.75 kg per ltr'
-                            },
-                            {
-                                parameter: 'Compressive Strength (3-Day)',
-                                specification: '2400 psi'
-                            },
-                            {
-                                parameter: 'Compressive Strength (7-Day)',
-                                specification: '3600 psi'
-                            },
-                            {
-                                parameter: 'Working Time',
-                                specification: 'Approx. 30 minutes'
-                            },
-                            {
-                                parameter: 'Standard',
-                                specification: 'ASTM C1660-09, ASTM C387'
-                            },
-                            {
-                                parameter: 'Coverage',
-                                specification: '~60-65 sq. ft. per 25 kg bag at 3~5mm thickness'
-                            },
-                            {
-                                parameter: 'Shelf Life',
-                                specification: '12 months from manufacture (store cool & dry)'
-                            }
-                        ].map((item, index) => (
-                            <TableRow
-                                key={index}
-                                sx={{
-                                    '&:last-child td': {
-                                        borderBottom: 0
-                                    },
-                                    '&:hover': {
-                                        bgcolor: theme.palette.action.hover
-                                    }
-                                }}
-                            >
-                                <TableCell
-                                    align="left"
-                                    sx={{
-                                        py: { xs: 1.5, sm: 2 }
-                                    }}
-                                >
-                                    <Typography
-                                        sx={{
-                                            fontSize: {
-                                                xs: '0.85rem',
-                                                sm: '1rem',
-                                                md: '1.2rem'
-                                            },
-                                            fontWeight: 450
-                                        }}
-                                    >
-                                        {item.parameter}
-                                    </Typography>
-                                </TableCell>
-
-                                <TableCell
-                                    align="left"
-                                    sx={{
-                                        py: { xs: 1.5, sm: 2 }
-                                    }}
-                                >
-                                    <Typography
-                                        sx={{
-                                            fontSize: {
-                                                xs: '0.85rem',
-                                                sm: '1rem',
-                                                md: '1.2rem'
-                                            },
-                                            fontWeight: 450,
-                                            color: theme.palette.secondary.light,
-                                            overflowWrap: 'anywhere'
-                                        }}
-                                    >
-                                        {item.specification}
-                                    </Typography>
-                                </TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </TableContainer>
-        </Box>
+        <SpecTable rows={cmsSpecs || []} />
     </Container>
 </Box>
 

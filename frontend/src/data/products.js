@@ -48,7 +48,7 @@ export const CALC_PRODUCTS = {
 // ── AAC Block: client's calculator sheet (AAC_Block_Calculator.xlsx) ──
 //   Blocks    = wall area (sq. ft.) ÷ 1.29           (shown rounded to whole pieces)
 //   CBM       = 0.6 × 0.2 × thickness (m) × blocks   (whole pieces, as shown on screen – client request)
-const BLOCK_SFT_PER_PIECE = 1.29;
+const BLOCK_SFT_PER_PIECE = 1.2912;
 
 // ── Block-Fix Adhesive: client's formula (Sohel Sir, 19 Nov 2026), used for BOTH blocks and panels ──
 //   Reference block 600 × 200 × 100 mm needs 34 kg per 100 sq. ft.

@@ -6,28 +6,18 @@ import AacCalculator from '@/components/ui/AacCalculator';
 import ProductFAQ from '@/components/ui/ProductFAQ';
 import { blockSizeText } from '@/data/products';
 
-import blockProduct from '../../../../public/server/pBlock.png';
-import bg_e from '../../../../public/server/ibg.png';
-
-import icon1 from '../../../../public/server/blockIcon/icon1.png';
-import icon2 from '../../../../public/server/blockIcon/icon2.png';
-import icon3 from '../../../../public/server/blockIcon/icon3.png';
-import icon4 from '../../../../public/server/blockIcon/icon4.png';
-import icon5 from '../../../../public/server/blockIcon/icon5.png';
-import icon6 from '../../../../public/server/blockIcon/icon6.png';
-import icon7 from '../../../../public/server/blockIcon/icon7.png';
-import icon8 from '../../../../public/server/blockIcon/icon8.png';
-import icon9 from '../../../../public/server/blockIcon/icon9.png';
 
 
 
-export default function AacBlocks({ cmsFeatures = null, cmsFaqs = null, productName = null }) {
+
+import SpecTable from '@/components/ui/SpecTable';
+export default function AacBlocks({ cmsFeatures = null, cmsFaqs = null, cmsSpecs = null, productName = null, productImage = null }) {
     const [featureHover, setFeatureHover] = useState(null);
 
     const aacBlocksData = {
         id: 1,
         name: "AAC Blocks",
-        img_url: blockProduct.src
+        img_url: productImage
     };
 
     const defaultAacBlockFeatures = [
@@ -35,55 +25,55 @@ export default function AacBlocks({ cmsFeatures = null, cmsFaqs = null, productN
             id: 1,
             title: "Lightweight Composition",
             description: "AAC Blocks are approximately one-third the weight of standard clay bricks. Their unique cellular structure is created through a chemical reaction that forms millions of tiny air bubbles. This reduces the building's dead load, resulting in substantial savings on foundation costs and reducing steel consumption by up to 20%.",
-            icon: icon1.src,
+            icon: null,
         },
         {
             id: 2,
             title: "High Thermal Insulation",
             description: "The tiny air pores in AAC blocks provide excellent thermal insulation, significantly reducing the energy required for heating and cooling, making buildings more energy-efficient.",
-            icon: icon2.src,
+            icon: null,
         },
         {
             id: 3,
             title: "Exceptional Fire Resistance",
             description: "Depending on their thickness, AAC blocks can provide fire resistance for up to 4~6 hours. They are non-combustible and do not emit toxic fumes when exposed to high temperatures.",
-            icon: icon3.src,
+            icon: null,
         },
         {
             id: 4,
             title: "Acoustic Performance",
             description: "The porous structure of AAC blocks offers excellent sound absorption, making them ideal for hospitals, hotels, educational institutions, and multi-family residential buildings where noise reduction is essential.",
-            icon: icon4.src,
+            icon: null,
         },
         {
             id: 5,
             title: "Cost Efficiency",
             description: "Due to their larger size, fewer AAC blocks are required per square meter, resulting in faster construction and lower labor costs. Their lightweight nature also reduces structural dead load, allowing savings in steel and cement for the building frame.",
-            icon: icon5.src,
+            icon: null,
         },
         {
             id: 6,
             title: "Workability",
             description: "AAC blocks are easy to cut, drill, sand, and route using standard carbon steel tools. This enables precise masonry work and simplifies the installation of electrical wiring and plumbing conduits.",
-            icon: icon6.src,
+            icon: null,
         },
         {
             id: 7,
             title: "Eco-Friendly & Sustainable",
             description: "Unlike traditional red clay bricks that require fertile topsoil, AAC blocks are manufactured using sand, cement, and other industrial materials. This helps preserve agricultural land, reduces environmental degradation, and protects ecosystems from clay excavation.",
-            icon: icon7.src,
+            icon: null,
         },
         {
             id: 8,
             title: "Pest Resistance",
             description: "As an inorganic building material, AAC blocks are resistant to termites, rodents, and fungal growth, contributing to a longer-lasting and more durable structure.",
-            icon: icon8.src,
+            icon: null,
         },
         {
             id: 9,
             title: "Reduced Carbon Emissions",
             description: "The production of sand-based AAC blocks generates significantly fewer greenhouse gas emissions and pollutants than conventional brick kilns, which commonly rely on coal or wood as fuel.",
-            icon: icon9.src,
+            icon: null,
         },
     ];
 
@@ -113,7 +103,7 @@ export default function AacBlocks({ cmsFeatures = null, cmsFaqs = null, productN
             <Box sx={{ py: 5, px: 5 }}>
                 <Grid container spacing={10}>
                     <Grid size={{ xs: 12, sm: 6, md: 5 }}>
-                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: `url(${aacBlocksData.img_url})`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
+                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: aacBlocksData.img_url ? `url(${aacBlocksData.img_url})` : 'none', backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
@@ -172,7 +162,7 @@ AAC Blocks are a lightweight, pre-fabricated building material that has gained i
                                         }
                                     }}
                                 >
-                                    <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px', flexShrink: 0 }} />
+                                    {feature.icon && <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px', flexShrink: 0 }} />}
                                     <Box sx={{ width: '100%' }}>
                                         <Typography variant='h6' sx={{ fontWeight: '500', mb: 1 }}>
                                             {feature.title}
@@ -600,112 +590,7 @@ AAC Blocks are a lightweight, pre-fabricated building material that has gained i
                 </Typography>
 
                 <Container maxWidth="lg">
-                    <Box
-                        sx={{
-                            backgroundColor: 'white',
-                            p: { xs: 1.5, sm: 3, md: 5 },
-                            borderRadius: 2,
-                            boxShadow: 3
-                        }}
-                    >
-                        <TableContainer
-                            sx={{
-                                border: `1px solid ${theme.palette.divider}`,
-                                borderRadius: 2,
-                                overflowX: 'auto'
-                            }}
-                        >
-                            <Table
-                                aria-label="technical-specification-table"
-                                sx={{
-                                    minWidth: { xs: 450, sm: 550 },
-                                    width: '100%'
-                                }}
-                            >
-                                <TableHead>
-                                    <TableRow
-                                        sx={{
-                                            bgcolor: theme.palette.action.hover
-                                        }}
-                                    >
-                                        <TableCell sx={{ width: '50%' }}>
-                                            <Typography
-                                                sx={{
-                                                    fontWeight: 700,
-                                                    fontSize: { xs: '0.85rem', sm: '1.1rem' }
-                                                }}
-                                            >
-                                                PARAMETERS
-                                            </Typography>
-                                        </TableCell>
-
-                                        <TableCell>
-                                            <Typography
-                                                sx={{
-                                                    fontWeight: 700,
-                                                    fontSize: { xs: '0.85rem', sm: '1.1rem' }
-                                                }}
-                                            >
-                                                SPECIFICATIONS
-                                            </Typography>
-                                        </TableCell>
-                                    </TableRow>
-                                </TableHead>
-
-                                <TableBody>
-                                    {[
-                                        { parameter: 'Density', specification: '650-750 kg/m³' },
-                                        { parameter: 'Compressive Strength', specification: '>4.5 N/mm² (MPa)' },
-                                        { parameter: 'Dry Shrinkage', specification: '<0.02%' },
-                                        { parameter: 'Thermal Conductivity', specification: '0.14 W/m-K' },
-                                        { parameter: 'Fire Resistance', specification: '4-6 Hours' },
-                                        { parameter: 'Sound Reduction Index', specification: '43-45 dB' }
-                                    ].map((item, index) => (
-                                        <TableRow
-                                            key={index}
-                                            sx={{
-                                                '&:last-child td': { borderBottom: 0 },
-                                                '&:hover': {
-                                                    bgcolor: theme.palette.action.hover
-                                                }
-                                            }}
-                                        >
-                                            <TableCell sx={{ py: { xs: 1.5, sm: 2 } }}>
-                                                <Typography
-                                                    sx={{
-                                                        fontSize: {
-                                                            xs: '0.85rem',
-                                                            sm: '1rem',
-                                                            md: '1.2rem'
-                                                        },
-                                                        fontWeight: 450
-                                                    }}
-                                                >
-                                                    {item.parameter}
-                                                </Typography>
-                                            </TableCell>
-
-                                            <TableCell sx={{ py: { xs: 1.5, sm: 2 } }}>
-                                                <Typography
-                                                    sx={{
-                                                        fontSize: {
-                                                            xs: '0.85rem',
-                                                            sm: '1rem',
-                                                            md: '1.2rem'
-                                                        },
-                                                        fontWeight: 450,
-                                                        color: theme.palette.secondary.light
-                                                    }}
-                                                >
-                                                    {item.specification}
-                                                </Typography>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
-                    </Box>
+                    <SpecTable rows={cmsSpecs || []} />
                 </Container>
             </Box>
 

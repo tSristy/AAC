@@ -29,6 +29,25 @@ import { api } from '../../api';
 import { A } from '../AdminShell';
 import { richTextSx } from '@/components/ui/ArticleView';
 
+// Shift+Enter inserts a <br> inside the SAME paragraph, so the lines below it
+// share one block and any heading/paragraph change hits all of them.
+// Split the paragraph at each line break first, so only the chosen line changes.
+const splitLineBreaks = () => ({ tr, state }) => {
+    const { $from } = state.selection;
+    let depth = $from.depth;
+    while (depth > 0 && !$from.node(depth).isTextblock) depth -= 1;
+    if (depth === 0) return false;
+    const block = $from.node(depth);
+    const start = $from.start(depth);
+    const breaks = [];
+    block.forEach((child, offset) => { if (child.type.name === 'hardBreak') breaks.push(start + offset); });
+    for (let i = breaks.length - 1; i >= 0; i -= 1) {
+        tr.delete(breaks[i], breaks[i] + 1);
+        tr.split(breaks[i]);
+    }
+    return true;
+};
+
 function Btn({ title, onClick, active, disabled, children }) {
     return (
         <Tooltip title={title}>
@@ -123,9 +142,9 @@ export default function RichTextEditor({ label, value, onChange, help, error, pl
             {label && <Typography sx={{ fontSize: '0.85rem', fontWeight: 500, mb: 0.75, color: A.text }}>{label}</Typography>}
             <Box sx={{ border: `1px solid ${error ? '#d32f2f' : A.border}`, borderRadius: '12px', overflow: 'hidden', bgcolor: 'white', '&:focus-within': { borderColor: A.primary, boxShadow: '0 0 0 3px rgba(24,123,61,0.12)' } }}>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.25, px: 1, py: 0.5, borderBottom: `1px solid ${A.border}`, bgcolor: '#fafbfa', position: 'sticky', top: 0, zIndex: 1 }}>
-                    <TextBtn title="Paragraph" label="P" active={editor.isActive('paragraph')} onClick={() => editor.chain().focus().setParagraph().run()} />
-                    <TextBtn title="Heading" label="H2" active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} />
-                    <TextBtn title="Sub-heading" label="H3" active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} />
+                    <TextBtn title="Paragraph" label="P" active={editor.isActive('paragraph')} onClick={() => editor.chain().focus().command(splitLineBreaks()).setParagraph().run()} />
+                    <TextBtn title="Heading" label="H2" active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().command(splitLineBreaks()).toggleHeading({ level: 2 }).run()} />
+                    <TextBtn title="Sub-heading" label="H3" active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().command(splitLineBreaks()).toggleHeading({ level: 3 }).run()} />
                     <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
                     <Btn title="Bold" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}><FormatBoldIcon fontSize="small" /></Btn>
                     <Btn title="Italic" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}><FormatItalicIcon fontSize="small" /></Btn>

@@ -13,6 +13,15 @@ const config = require('../config');
 
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const MAX_PDF_BYTES = 20 * 1024 * 1024;
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // banner videos: keep them short and compressed
+const MAX_RESUME_BYTES = 3 * 1024 * 1024; // career applications (website limit)
+
+const VIDEO_MIME = { 'video/mp4': 'mp4', 'video/webm': 'webm' };
+const RESUME_MIME = {
+    'application/pdf': 'pdf',
+    'application/msword': 'doc',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+};
 
 // Longest side / width limits per use. Product shots and banners need more pixels than logos.
 const PRESETS = {
@@ -27,7 +36,7 @@ const IMAGE_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif'
 // Keep files in memory only long enough to process them (max size enforced here).
 const uploadMiddleware = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: Math.max(MAX_IMAGE_BYTES, MAX_PDF_BYTES), files: 1 },
+    limits: { fileSize: Math.max(MAX_IMAGE_BYTES, MAX_PDF_BYTES, MAX_VIDEO_BYTES), files: 1 },
 }).single('file');
 
 class UploadError extends Error {
@@ -86,4 +95,27 @@ async function savePdf(file) {
     return { url, size: file.size, type: 'application/pdf' };
 }
 
-module.exports = { uploadMiddleware, saveImage, savePdf, UploadError, PRESETS };
+// Videos are stored as-is (mp4/webm). The browser checks size too, but the server is the real gate.
+async function saveVideo(file) {
+    const ext = VIDEO_MIME[file.mimetype];
+    if (!ext) throw new UploadError('Please upload an MP4 or WebM video.');
+    if (file.size > MAX_VIDEO_BYTES) throw new UploadError('Video is too large (max 50 MB).');
+    const { abs, url } = await targetPath(ext);
+    await fs.writeFile(abs, file.buffer);
+    return { url, size: file.size, type: file.mimetype };
+}
+
+// Career application resume: PDF, DOC or DOCX, max 3 MB.
+async function saveResume(file) {
+    const ext = RESUME_MIME[file.mimetype];
+    if (!ext) throw new UploadError('Please upload your resume as PDF, DOC or DOCX.');
+    if (file.size > MAX_RESUME_BYTES) throw new UploadError('Resume is too large (max 3 MB).');
+    if (ext === 'pdf' && file.buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
+        throw new UploadError('Please upload a valid PDF file.');
+    }
+    const { abs, url } = await targetPath(ext);
+    await fs.writeFile(abs, file.buffer);
+    return { url, size: file.size, type: file.mimetype };
+}
+
+module.exports = { uploadMiddleware, saveImage, savePdf, saveVideo, saveResume, UploadError, PRESETS };

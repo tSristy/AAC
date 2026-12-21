@@ -6,6 +6,20 @@
 const M = require('./models');
 
 const resources = {
+    sectionImages: {
+        model: M.SectionImage,
+        label: 'Section images',
+        tags: ['sectionImages', 'home', 'about'],
+        search: ['title'],
+        order: [['id', 'ASC']],
+        fields: {
+            section: { type: 'enum', required: true, options: ['electric', 'whoWeAre', 'aboutBanner'] },
+            title: { type: 'string', max: 200 },
+            image: { type: 'image', required: true },
+            isActive: { type: 'bool' },
+        },
+    },
+
     banners: {
         model: M.Banner,
         label: 'Banners',
@@ -16,6 +30,7 @@ const resources = {
             title: { type: 'string', required: true, max: 200 },
             subtitle: { type: 'string', max: 300 },
             image: { type: 'image', required: true },
+            video: { type: 'file' }, // optional; upload an mp4/webm (plays muted + autoplay on the homepage)
             buttonText: { type: 'string', max: 60 },
             buttonLink: { type: 'string', max: 300 },
             sortOrder: { type: 'int' },
@@ -60,6 +75,18 @@ const resources = {
                     sortOrder: { type: 'int' },
                 },
             },
+            // Technical specifications, edited as a table inside the product form
+            specs: {
+                model: M.TechSpec,
+                as: 'specs',
+                fk: 'productId',
+                order: [['sortOrder', 'ASC'], ['id', 'ASC']],
+                fields: {
+                    param: { type: 'string', required: true, max: 200 },
+                    value: { type: 'string', required: true, max: 300 },
+                    sortOrder: { type: 'int' },
+                },
+            },
         },
     },
 
@@ -69,6 +96,7 @@ const resources = {
         tags: ['testimonials', 'home'],
         search: ['name', 'position', 'message'],
         order: [['sortOrder', 'ASC'], ['id', 'ASC']],
+        // The homepage shows the 5 most recently added active testimonials; the page shows all of them.
         fields: {
             name: { type: 'string', required: true, max: 120 },
             position: { type: 'string', max: 200 },
@@ -93,6 +121,23 @@ const resources = {
             labDepartment: { type: 'string', max: 200 },
             standard: { type: 'string', max: 150 },
             productName: { type: 'string', max: 150 },
+            file: { type: 'file', required: true },
+            sortOrder: { type: 'int' },
+            isActive: { type: 'bool' },
+        },
+    },
+
+    catalogues: {
+        model: M.Catalogue,
+        label: 'Catalogues',
+        tags: ['catalogues'],
+        search: ['title', 'productName'],
+        order: [['sortOrder', 'ASC'], ['id', 'ASC']],
+        fields: {
+            title: { type: 'string', required: true, max: 200 },
+            productName: { type: 'string', max: 150 },
+            description: { type: 'text' },
+            cover: { type: 'image' },
             file: { type: 'file', required: true },
             sortOrder: { type: 'int' },
             isActive: { type: 'bool' },
@@ -196,8 +241,73 @@ const resources = {
             summary: { type: 'string', max: 500 },
             description: { type: 'html' },
             applyLink: { type: 'string', max: 500 },
-            acceptingApplications: { type: 'bool' },
+            acceptingApplications: { type: 'bool' }, // Submit option: on = show the form, off = show remarks
+            applicationRemarks: { type: 'text' }, // displayed on the career page when applications are closed
             sortOrder: { type: 'int' },
+            isActive: { type: 'bool' },
+        },
+    },
+
+    // Career form submissions (written by the website). Read-only except for the "read" flag.
+    jobApplications: {
+        model: M.JobApplication,
+        label: 'Job Applications',
+        tags: [],
+        search: ['name', 'email', 'phone', 'jobTitle'],
+        filters: ['isRead'],
+        order: [['createdAt', 'DESC']],
+        readOnly: true,
+        fields: {
+            isRead: { type: 'bool' },
+        },
+    },
+
+    projects: {
+        model: M.Project,
+        label: 'Projects',
+        tags: ['projects'],
+        search: ['title', 'location', 'clients'],
+        filters: ['category'],
+        order: [['sortOrder', 'ASC'], ['id', 'DESC']],
+        fields: {
+            title: { type: 'string', required: true, max: 200 },
+            category: { type: 'enum', required: true, options: ['government', 'industrial', 'developer', 'personal'] },
+            location: { type: 'string', max: 200 },
+            clients: { type: 'string', max: 300 },
+            projectDate: { type: 'date' },
+            image: { type: 'image', required: true },
+            sortOrder: { type: 'int' },
+            isActive: { type: 'bool' },
+        },
+    },
+
+    // Technical specifications: one row per product parameter, shown on that product's page
+    techSpecs: {
+        model: M.TechSpec,
+        label: 'Technical Specs',
+        tags: ['products', 'specs'],
+        search: ['param', 'value'],
+        filters: ['productId'],
+        order: [['productId', 'ASC'], ['sortOrder', 'ASC'], ['id', 'ASC']],
+        include: [{ model: M.Product, as: 'product', attributes: ['id', 'name', 'slug'] }],
+        fields: {
+            productId: { type: 'fk', model: M.Product, required: true },
+            param: { type: 'string', required: true, max: 200 },
+            value: { type: 'string', required: true, max: 300 },
+            sortOrder: { type: 'int' },
+        },
+    },
+
+    videos: {
+        model: M.Video,
+        label: 'Videos',
+        tags: ['videos', 'home'],
+        search: ['title', 'description'],
+        order: [['createdAt', 'DESC'], ['id', 'DESC']],
+        fields: {
+            title: { type: 'string', required: true, max: 200 },
+            youtubeUrl: { type: 'string', required: true, max: 300 },
+            description: { type: 'string', max: 300 },
             isActive: { type: 'bool' },
         },
     },

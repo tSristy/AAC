@@ -19,6 +19,8 @@ const config = {
     jwtSecret: process.env.JWT_SECRET || '',
     revalidateSecret: process.env.REVALIDATE_SECRET || '',
     uploadDir: process.env.UPLOAD_DIR || path.join(__dirname, '..', 'public', 'uploads'),
+    // Every career application is emailed here (one email per application, with the resume attached)
+    careerEmail: process.env.CAREER_EMAIL || 'rathindra.mkt@greatwallceramic.net',
     admin: {
         username: process.env.ADMIN_USERNAME || 'admin',
         password: process.env.ADMIN_PASSWORD || 'admin@12345',

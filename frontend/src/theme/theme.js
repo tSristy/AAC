@@ -1,12 +1,6 @@
 'use client';
 import { createTheme } from '@mui/material/styles';
-import { Outfit } from 'next/font/google';
-
-const outfit = Outfit({
-  weight: ['300', '400', '500', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-});
+import { outfit } from '@/lib/font';
 
 const theme = createTheme({
   typography: {
@@ -24,7 +18,7 @@ const theme = createTheme({
       text: '#201957'
     },
     footer: {
-      main: '#263B2F',
+      main: '#0E1A14',
       light: '#f6f6f6'
     }
   },

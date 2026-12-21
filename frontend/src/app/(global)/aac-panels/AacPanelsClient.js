@@ -4,24 +4,16 @@ import theme from '@/theme/theme';
 import ProductFAQ from '@/components/ui/ProductFAQ';
 import { panelSizeText } from '@/data/products';
 
-import panelProduct from '../../../../public/server/pPanel.png';
 
-import icon1 from '../../../../public/server/panelIcon/icon1.png';
-import icon2 from '../../../../public/server/panelIcon/icon2.png';
-import icon3 from '../../../../public/server/panelIcon/icon3.png';
-import icon4 from '../../../../public/server/panelIcon/icon4.png';
-import icon5 from '../../../../public/server/panelIcon/icon5.png';
-import icon6 from '../../../../public/server/panelIcon/icon6.png';
-import icon7 from '../../../../public/server/panelIcon/icon7.png';
-import icon8 from '../../../../public/server/panelIcon/icon8.png';
 import { useState } from "react";
 
 
 
-export default function AacPanels({ cmsFeatures = null, cmsFaqs = null, productName = null }) {
+import SpecTable from '@/components/ui/SpecTable';
+export default function AacPanels({ cmsFeatures = null, cmsFaqs = null, cmsSpecs = null, productName = null, productImage = null }) {
     const [featureHover, setFeatureHover] = useState(null);
     const aacPanels =
-        { id: 1, name: "AAC Panels", img_url: panelProduct.src }
+        { id: 1, name: "AAC Panels", img_url: productImage }
 
     const defaultAacPanelFeatures = [
         {
@@ -29,56 +21,56 @@ export default function AacPanels({ cmsFeatures = null, cmsFaqs = null, productN
             title: "Corrosion-Protected Steel Reinforcement",
             description:
                 "Great Wall AAC Panels are engineered with internal, corrosion-protected steel reinforcement. This high-tensile steel core provides the structural backbone required for long-term stability, enhanced durability, and superior load-bearing performance."
-            , icon: icon1.src
+            , icon: null
         },
         {
             id: 2,
             title: "Thermal Insulation & Energy Savings",
             description:
                 "The unique cellular structure of AAC Panels acts as an effective thermal barrier, minimizing heat transfer and maintaining a comfortable indoor climate throughout the year. This can reduce energy consumption for heating and cooling by up to 25%."
-            , icon: icon2.src
+            , icon: null
         },
         {
             id: 3,
             title: "Superior Sound Insulation",
             description:
                 "The internal air pockets within AAC Panels provide excellent acoustic performance with a Sound Transmission Class (STC) rating of 44 dB. They are an ideal solution for residential complexes, hospitals, educational institutions, and commercial buildings where noise reduction is essential."
-            , icon: icon3.src
+            , icon: null
         },
         {
             id: 4,
             title: "Uncompromising Fire Safety",
             description:
                 "Great Wall AAC Panels feature a specialized cellular composition that provides exceptional fire resistance. With a certified fire rating of up to 4 hours, they help maintain structural integrity and improve building safety during fire incidents."
-            , icon: icon4.src
+            , icon: null
         },
         {
             id: 5,
             title: "4× Faster Construction",
             description:
                 "AAC Panels can be installed up to four times faster than traditional AAC Blocks. Their tongue-and-groove design enables quick and easy installation, allowing installers to complete more than 10 square meters per person per day."
-            , icon: icon5.src
+            , icon: null
         },
         {
             id: 6,
             title: "No Coping or Bond Beam Required",
             description:
                 "AAC Panels provide excellent structural stability for wall heights of up to 6 meters without requiring coping or bond beams. This reduces material requirements, speeds up construction, and significantly lowers labor costs."
-            , icon: icon6.src
+            , icon: null
         },
         {
             id: 7,
             title: "Space Optimization",
             description:
                 "The thinner wall profile of AAC Panels increases the usable carpet area, maximizing valuable interior floor space for residential, commercial, and industrial buildings."
-            , icon: icon7.src
+            , icon: null
         },
         {
             id: 8,
             title: "Green Building Solution",
             description:
                 "Manufactured using resource-efficient processes, Great Wall AAC Panels are an environmentally friendly building material. They support green building initiatives and contribute toward LEED and other sustainable building certifications."
-            , icon: icon8.src
+            , icon: null
         }
     ];
 
@@ -108,7 +100,7 @@ export default function AacPanels({ cmsFeatures = null, cmsFaqs = null, productN
             <Box sx={{ py: 5, px: 5 }}>
                 <Grid container spacing={10}>
                     <Grid size={{ xs: 12, sm: 6, md: 5 }}>
-                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: `url(${aacPanels.img_url})`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
+                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: aacPanels.img_url ? `url(${aacPanels.img_url})` : 'none', backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
@@ -171,7 +163,7 @@ By integrating steel-reinforce AAC technology, Great wall offers a building mate
                                         }
                                     }}
                                 >
-                                    <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px', flexShrink: 0 }} />
+                                    {feature.icon && <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px', flexShrink: 0 }} />}
                                     <Box sx={{ width: '100%' }}>
                                         <Typography variant='h6' sx={{ fontWeight: '500', mb: 1 }}>
                                             {feature.title}
@@ -210,148 +202,7 @@ By integrating steel-reinforce AAC technology, Great wall offers a building mate
                 </Typography>
 
                 <Container maxWidth="lg">
-                    <Box
-                        sx={{
-                            backgroundColor: 'white',
-                            p: { xs: 1.5, sm: 3, md: 5 },
-                            borderRadius: 2,
-                            boxShadow: 3
-                        }}
-                    >
-                        <TableContainer
-                            sx={{
-                                border: `1px solid ${theme.palette.divider}`,
-                                borderRadius: 2,
-                                overflowX: 'auto'
-                            }}
-                        >
-                            <Table
-                                aria-label="technical-specification-table"
-                                sx={{
-                                    minWidth: { xs: 450, sm: 550 },
-                                    width: '100%'
-                                }}
-                            >
-                                <TableHead>
-                                    <TableRow
-                                        sx={{
-                                            bgcolor: theme.palette.action.hover
-                                        }}
-                                    >
-                                        <TableCell align="left" sx={{ width: '50%' }}>
-                                            <Typography
-                                                sx={{
-                                                    fontWeight: 700,
-                                                    fontSize: {
-                                                        xs: '0.85rem',
-                                                        sm: '1.1rem'
-                                                    }
-                                                }}
-                                            >
-                                                PARAMETERS
-                                            </Typography>
-                                        </TableCell>
-
-                                        <TableCell align="left">
-                                            <Typography
-                                                sx={{
-                                                    fontWeight: 700,
-                                                    fontSize: {
-                                                        xs: '0.85rem',
-                                                        sm: '1.1rem'
-                                                    }
-                                                }}
-                                            >
-                                                SPECIFICATIONS
-                                            </Typography>
-                                        </TableCell>
-                                    </TableRow>
-                                </TableHead>
-
-                                <TableBody>
-                                    {[
-                                        {
-                                            parameter: 'Density',
-                                            specification: '650-750 kg/m³'
-                                        },
-                                        {
-                                            parameter: 'Compressive Strength',
-                                            specification: '>4.5 N/mm² (MPa)'
-                                        },
-                                        {
-                                            parameter: 'Dry Shrinkage',
-                                            specification: '<0.02%'
-                                        },
-                                        {
-                                            parameter: 'Thermal Conductivity',
-                                            specification: '0.14 W/m-K'
-                                        },
-                                        {
-                                            parameter: 'Fire Resistance',
-                                            specification: '4-6 Hours'
-                                        },
-                                        {
-                                            parameter: 'Sound Reduction Index',
-                                            specification: '40-45 dB'
-                                        }
-                                    ].map((item, index) => (
-                                        <TableRow
-                                            key={index}
-                                            sx={{
-                                                '&:last-child td': {
-                                                    borderBottom: 0
-                                                },
-                                                '&:hover': {
-                                                    bgcolor: theme.palette.action.hover
-                                                }
-                                            }}
-                                        >
-                                            <TableCell
-                                                align="left"
-                                                sx={{
-                                                    py: { xs: 1.5, sm: 2 }
-                                                }}
-                                            >
-                                                <Typography
-                                                    sx={{
-                                                        fontSize: {
-                                                            xs: '0.85rem',
-                                                            sm: '1rem',
-                                                            md: '1.2rem'
-                                                        },
-                                                        fontWeight: 450
-                                                    }}
-                                                >
-                                                    {item.parameter}
-                                                </Typography>
-                                            </TableCell>
-
-                                            <TableCell
-                                                align="left"
-                                                sx={{
-                                                    py: { xs: 1.5, sm: 2 }
-                                                }}
-                                            >
-                                                <Typography
-                                                    sx={{
-                                                        fontSize: {
-                                                            xs: '0.85rem',
-                                                            sm: '1rem',
-                                                            md: '1.12rem'
-                                                        },
-                                                        fontWeight: 450,
-                                                        color: theme.palette.secondary.light
-                                                    }}
-                                                >
-                                                    {item.specification}
-                                                </Typography>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
-                    </Box>
+                    <SpecTable rows={cmsSpecs || []} />
                 </Container>
             </Box>
 

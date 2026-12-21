@@ -18,13 +18,13 @@ import siteTheme from '@/theme/theme';
 
 /* ── Admin design tokens (footer green + site theme) ── */
 export const A = {
-    sidebar: '#263B2F',
+    sidebar: '#0E1A14',
     sidebarText: 'rgba(255,255,255,0.70)',
     sidebarMuted: 'rgba(255,255,255,0.40)',
     activeBg: 'rgba(255,255,255,0.09)',
     accent: '#66cc33',
     primary: '#187b3d',
-    bg: '#f4f6f5',
+    bg: '#ffffff',
     card: '#ffffff',
     border: '#e8ecea',
     text: '#17211c',
@@ -45,7 +45,7 @@ function SidebarContent({ pathname, unread, onNavigate, onLogout }) {
                 <Box component="img" src="/logo_white.png" alt="Great Wall" sx={{ height: 34, width: 'auto' }} />
             </Box>
 
-            <Box component="nav" sx={{ flex: 1, overflowY: 'auto', px: 2, pb: 2 }}>
+            <Box component="nav" sx={{ flex: 1, overflowY: 'auto', px: 2, pb: 2, scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.25) transparent', '&::-webkit-scrollbar': { width: 6 }, '&::-webkit-scrollbar-track': { background: 'transparent' }, '&::-webkit-scrollbar-thumb': { background: 'rgba(255,255,255,0.25)', borderRadius: 3 }, '&::-webkit-scrollbar-thumb:hover': { background: 'rgba(255,255,255,0.4)' } }}>
                 {NAV.map((item) => {
                     if (item.section) {
                         return (

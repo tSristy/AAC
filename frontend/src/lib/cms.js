@@ -30,11 +30,14 @@ async function get(path, tags) {
 
 const items = (data) => (data && !data.notFound ? data.items : null);
 
-export const getHome = () => get('/home', ['home', 'banners', 'products', 'clients', 'testimonials', 'news']);
+export const getHome = () => get('/home', ['home', 'banners', 'products', 'clients', 'testimonials', 'videos', 'news', 'sectionImages']);
 export const getMenu = async () => (await get('/menu', ['menu', 'products']))?.products ?? null;
 export const getProducts = async () => items(await get('/products', ['products']));
-export const getProduct = (slug) => get(`/products/${encodeURIComponent(slug)}`, ['products', 'faqs']);
+export const getProduct = (slug) => get(`/products/${encodeURIComponent(slug)}`, ['products', 'faqs', 'specs']);
+export const getProjects = async () => items(await get('/projects', ['projects']));
+export const getSpecs = async () => items(await get('/specs', ['products', 'specs']));
 export const getTestimonials = async () => items(await get('/testimonials', ['testimonials']));
+export const getCatalogues = async () => items(await get('/catalogues', ['catalogues']));
 export const getReports = async () => items(await get('/reports', ['reports']));
 export const getNewsList = async () => items(await get('/news', ['news']));
 export const getNewsItem = (slug) => get(`/news/${encodeURIComponent(slug)}`, ['news']);
@@ -42,3 +45,4 @@ export const getBlogs = async () => items(await get('/blogs', ['blogs']));
 export const getBlog = (slug) => get(`/blogs/${encodeURIComponent(slug)}`, ['blogs']);
 export const getFaqGroups = async () => (await get('/faqs', ['faqs']))?.groups ?? null;
 export const getJobs = async () => items(await get('/jobs', ['jobs']));
+export const getSectionImages = async () => items(await get('/section-images', ['sectionImages']));

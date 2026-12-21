@@ -38,6 +38,8 @@ async function coerce(body, fields, { partial = false } = {}) {
                 errors[key] = 'This field is required.';
                 continue;
             }
+            // Dates that can't be empty (e.g. publish date) keep the model default instead of saving NULL
+            if (def.type === 'datetime') continue;
             out[key] = def.type === 'bool' ? false : null;
             continue;
         }

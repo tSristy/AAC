@@ -6,8 +6,6 @@ import theme from '@/theme/theme';
 import { useRouter } from 'next/navigation';
 import { formatDisplayDate } from '@/lib/format';
 
-import imgNews1 from '../../../../public/server/News/new1.jpeg';
-import imgNews2 from '../../../../public/server/News/new2.jpeg';
 
 
 export default function EventExhibitionsPage({ items = null }) {
@@ -19,14 +17,14 @@ export default function EventExhibitionsPage({ items = null }) {
             title: "World Habitat Day 2026",
             date: "2026",
             location: "Agargaon, Dhaka Bangladesh",
-            featured_image: imgNews1.src
+            featured_image: null
         },
         {
             id: 2,
             title: "Great Wall AAC Blocks & Panels at IAB Fair 2026",
             date: "2026",
             location: "IAB Fair Dhaka, Bangladesh",
-            featured_image: imgNews2.src
+            featured_image: null
         }
     ]
 
@@ -78,8 +76,7 @@ export default function EventExhibitionsPage({ items = null }) {
                                             }
                                         }}>
 
-                                            <Box component="img" src={event.featured_image} alt={event.title} sx={{ width: '100%', height: { xs: '180px', md: '200px' }, objectFit: 'cover', borderRadius: 2 }} />
-
+                                            {event.featured_image && <Box component="img" src={event.featured_image} alt={event.title} sx={{ width: '100%', height: { xs: '180px', md: '200px' }, objectFit: 'cover', borderRadius: 2 }} />}
                                             <Typography sx={{ mt: 2, fontSize: '0.9rem', color: '#666' }}>{event.date} | {event.location}</Typography>
                                             <Typography variant='h6' sx={{ color: theme.palette.primary.text, fontWeight: '600', fontSize: { xs: '1.05rem', md: '1.25rem' } }}>{event.title}</Typography>
                                             {event.summary && (

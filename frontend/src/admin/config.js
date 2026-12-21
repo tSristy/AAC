@@ -7,6 +7,7 @@ import ViewCarouselOutlinedIcon from '@mui/icons-material/ViewCarouselOutlined';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import FormatQuoteOutlinedIcon from '@mui/icons-material/FormatQuoteOutlined';
 import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import NewspaperOutlinedIcon from '@mui/icons-material/NewspaperOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
@@ -14,10 +15,35 @@ import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
 import WorkOutlinedIcon from '@mui/icons-material/WorkOutlined';
 import MailOutlineIcon from '@mui/icons-material/MailOutlined';
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
+import VideoLibraryOutlinedIcon from '@mui/icons-material/VideoLibraryOutlined';
+import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
+import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
+import TableChartOutlinedIcon from '@mui/icons-material/TableChartOutlined';
+
+const CATEGORY_LABEL = { government: 'Government', industrial: 'Industrial', developer: 'Developer', personal: 'Personal' };
 
 const fmtDate = (v) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 
 export const RESOURCES = {
+    sectionImages: {
+        label: 'Section images',
+        singular: 'Section image',
+        icon: ViewCarouselOutlinedIcon,
+        description: 'Photos for the Electric and Who We Are sections on the homepage, and the banner on the About page.',
+        thumb: 'image',
+        thumbShape: 'wide',
+        title: 'title',
+        subtitle: (r) => ({ electric: 'Homepage · Electric section', whoWeAre: 'Homepage · Who We Are', aboutBanner: 'About page · Banner' })[r.section] || '',
+        chips: (r) => [r.isActive ? { label: 'Live', color: 'success' } : { label: 'Hidden' }],
+        defaults: { isActive: true },
+        fields: [
+            { name: 'section', label: 'Where this image shows', type: 'select', required: true, options: [['electric', 'Homepage · Electric section (background)'], ['whoWeAre', 'Homepage · Who We Are (side photo)'], ['aboutBanner', 'About page · Banner background']] },
+            { name: 'image', label: 'Image', type: 'image', preset: 'banner', aspect: '16 / 9', required: true, help: 'Converted to WebP automatically.' },
+            { name: 'title', label: 'Name (for your reference)', type: 'text', placeholder: 'e.g. Electric section background' },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
+        ],
+    },
+
     banners: {
         label: 'Banners',
         singular: 'Banner',
@@ -33,6 +59,7 @@ export const RESOURCES = {
         defaults: { isActive: true },
         fields: [
             { name: 'image', label: 'Banner image', type: 'image', preset: 'banner', aspect: '16 / 7', required: true, help: 'Wide photo, at least 1920 × 840 px. It is converted to WebP automatically.' },
+            { name: 'video', label: 'Video (optional)', type: 'video', help: 'If you add a video, it plays on this slide (muted, autoplay, loop) and the image above becomes its poster.' },
             { name: 'title', label: 'Heading', type: 'text', required: true },
             { name: 'subtitle', label: 'Sub-heading', type: 'text' },
             { name: 'buttonText', label: 'Button text', type: 'text', half: true, placeholder: 'Know More' },
@@ -55,7 +82,7 @@ export const RESOURCES = {
             r.showOnHome ? { label: 'Homepage', color: 'success' } : null,
             r.showInMenu ? { label: 'Menu', color: 'info' } : null,
         ].filter(Boolean),
-        defaults: { isActive: true, showOnHome: true, showInMenu: true, features: [] },
+        defaults: { isActive: true, showOnHome: true, showInMenu: true, features: [], specs: [] },
         drawerWidth: 900,
         fields: [
             { section: 'Details' },
@@ -80,6 +107,17 @@ export const RESOURCES = {
                     { name: 'description', label: 'Description', type: 'textarea', rows: 3 },
                 ],
             },
+            { section: 'Technical specifications', help: 'Shown as a table on this product\u2019s page. Add one row per parameter.' },
+            {
+                name: 'specs',
+                type: 'children',
+                layout: 'table',
+                itemLabel: 'Specification',
+                fields: [
+                    { name: 'param', label: 'Parameter', type: 'text', required: true, placeholder: 'Density' },
+                    { name: 'value', label: 'Specification', type: 'text', required: true, placeholder: '650-750 kg/m³' },
+                ],
+            },
             { section: 'Visibility & page' },
             { name: 'showOnHome', label: 'Show on homepage', type: 'switch', half: true },
             { name: 'showInMenu', label: 'Show in Products menu', type: 'switch', half: true },
@@ -93,22 +131,42 @@ export const RESOURCES = {
         label: 'Testimonials',
         singular: 'Testimonial',
         icon: FormatQuoteOutlinedIcon,
-        description: 'What clients say. The first three marked "Show on homepage" appear on the homepage.',
+        description: 'What clients say. Every testimonial appears on the Testimonials page. Tick "Show on homepage" to also show it on the homepage (the 5 newest ticked ones appear there).',
         sortable: true,
         thumb: 'photo',
         thumbShape: 'round',
         title: 'name',
         subtitle: (r) => r.position,
-        chips: (r) => [r.isActive ? null : { label: 'Hidden' }, r.showOnHome ? { label: 'Homepage', color: 'success' } : null].filter(Boolean),
+        chips: (r) => [r.showOnHome ? { label: 'Homepage', color: 'info' } : null].filter(Boolean),
         columns: [{ label: 'Message', render: (r) => (r.message?.length > 90 ? `${r.message.slice(0, 90)}…` : r.message) }],
-        defaults: { isActive: true, showOnHome: true },
+        defaults: { isActive: true, showOnHome: false },
         fields: [
             { name: 'photo', label: 'Photo', type: 'image', preset: 'small', aspect: '1 / 1', round: true, compact: true },
             { name: 'name', label: 'Name', type: 'text', required: true, half: true },
             { name: 'position', label: 'Position & company', type: 'text', half: true, placeholder: 'CEO, ABC Construction' },
             { name: 'message', label: 'Testimonial', type: 'textarea', rows: 5, required: true },
             { name: 'showOnHome', label: 'Show on homepage', type: 'switch', half: true },
-            { name: 'isActive', label: 'Published', type: 'switch', half: true },
+        ],
+    },
+
+    catalogues: {
+        label: 'Catalogues',
+        singular: 'Catalogue',
+        icon: MenuBookOutlinedIcon,
+        description: 'Product catalogues (PDF) with a cover image. They are listed on the Catalogue page.',
+        sortable: true,
+        title: 'title',
+        subtitle: (c) => c.productName || '',
+        chips: (c) => [c.isActive ? null : { label: 'Hidden' }].filter(Boolean),
+        columns: [{ label: 'File', render: (c) => (c.file ? <a href={c.file} target="_blank" rel="noopener noreferrer">Open PDF</a> : '—') }],
+        defaults: { isActive: true },
+        fields: [
+            { name: 'title', label: 'Catalogue name', type: 'text', required: true, placeholder: 'AAC Blocks Product Catalogue' },
+            { name: 'productName', label: 'Product', type: 'text', half: true, placeholder: 'AAC Blocks' },
+            { name: 'cover', label: 'Cover image', type: 'image', preset: 'medium', aspect: '3 / 4', half: true, help: 'Shown on the catalogue card.' },
+            { name: 'description', label: 'Short description', type: 'textarea', help: 'Optional. One or two sentences.' },
+            { name: 'file', label: 'Catalogue PDF', type: 'pdf', required: true },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
         ],
     },
 
@@ -146,7 +204,7 @@ export const RESOURCES = {
         subtitle: (r) => [r.dateText || fmtDate(r.publishedAt), r.location].filter(Boolean).join(' · '),
         chips: (r) => [{ label: r.type, color: 'info' }, r.isPublished ? null : { label: 'Draft' }, r.showOnHome ? { label: 'Homepage', color: 'success' } : null].filter(Boolean),
         filters: [{ name: 'type', label: 'Type', options: [['event', 'Event'], ['news', 'News'], ['article', 'Article']] }],
-        defaults: { isPublished: true, showOnHome: true, type: 'event' },
+        defaults: { isPublished: true, showOnHome: true, type: 'event', publishedAt: new Date().toISOString() },
         drawerWidth: 900,
         viewUrl: (r) => `/event-exhibitions/${r.slug}`,
         fields: [
@@ -257,8 +315,102 @@ export const RESOURCES = {
             { name: 'description', label: 'Job description', type: 'richtext', help: 'Responsibilities, requirements, benefits…' },
             { name: 'deadline', label: 'Application deadline', type: 'date', half: true },
             { name: 'applyLink', label: 'Apply link', type: 'text', half: true, placeholder: 'https://forms.gle/…', help: 'Google Form, bdjobs, LinkedIn… Leave empty to use the form on the Career page.' },
-            { name: 'acceptingApplications', label: 'Taking applications', type: 'switch', half: true },
+            { name: 'acceptingApplications', label: 'Submit option (show the application form)', type: 'switch', half: true, help: 'Off = the form is hidden and the remarks below are shown instead.' },
             { name: 'isActive', label: 'Show on website', type: 'switch', half: true },
+            { name: 'applicationRemarks', label: 'Remarks when applications are closed', type: 'textarea', rows: 3, help: 'Shown on the Career page for this job while the Submit option is off. Example: "Applications are closed. Please check back later."' },
+        ],
+    },
+
+    projects: {
+        label: 'Projects',
+        singular: 'Project',
+        icon: BusinessOutlinedIcon,
+        description: 'Projects on the Projects page, grouped by category. Drag rows to change their order.',
+        sortable: true,
+        thumb: 'image',
+        thumbShape: 'wide',
+        title: 'title',
+        subtitle: (r) => [r.location, r.clients && `Client: ${r.clients}`, r.projectDate && fmtDate(r.projectDate)].filter(Boolean).join(' · '),
+        chips: (r) => [
+            { label: CATEGORY_LABEL[r.category] || r.category, color: 'info' },
+            r.isActive ? null : { label: 'Hidden' },
+        ].filter(Boolean),
+        filters: [{ name: 'category', label: 'Category', options: Object.entries(CATEGORY_LABEL) }],
+        defaults: { isActive: true, category: 'developer' },
+        fields: [
+            { name: 'image', label: 'Project photo', type: 'image', preset: 'large', aspect: '4 / 3', required: true },
+            { name: 'title', label: 'Project title', type: 'text', required: true },
+            { name: 'category', label: 'Category', type: 'select', options: Object.entries(CATEGORY_LABEL), required: true, half: true },
+            { name: 'projectDate', label: 'Date', type: 'date', half: true },
+            { name: 'location', label: 'Location', type: 'text', half: true, placeholder: 'Mohammadpur, Dhaka' },
+            { name: 'clients', label: 'Client', type: 'text', half: true },
+            { name: 'isActive', label: 'Show on website', type: 'switch', half: true },
+        ],
+    },
+
+    techSpecs: {
+        label: 'Technical Specs',
+        singular: 'Specification',
+        icon: TableChartOutlinedIcon,
+        description: 'Technical specifications for each product. Each row is one parameter; the rows of a product show as a table on its product page.',
+        title: 'param',
+        subtitle: (r) => r.product?.name || '',
+        columns: [
+            { label: 'ID', render: (r) => r.id },
+            { label: 'Product', render: (r) => r.product?.name || '—' },
+            { label: 'Value', render: (r) => r.value },
+        ],
+        filters: [{ name: 'productId', label: 'Product', optionsFrom: 'products', allLabel: 'All products' }],
+        defaults: { sortOrder: 0 },
+        fields: [
+            { name: 'productId', label: 'Product', type: 'product', required: true, help: 'Pick the product this specification belongs to.' },
+            { name: 'param', label: 'Parameter', type: 'text', required: true, placeholder: 'Compressive strength' },
+            { name: 'value', label: 'Value', type: 'text', required: true, placeholder: '3.5 N/mm²' },
+            { name: 'sortOrder', label: 'Order', type: 'number', half: true, help: 'Lower numbers show first.' },
+        ],
+    },
+
+    videos: {
+        label: 'Videos',
+        singular: 'Video',
+        icon: VideoLibraryOutlinedIcon,
+        description: 'YouTube videos for the homepage Video Gallery. The latest 5 published videos are shown.',
+        title: 'title',
+        subtitle: (r) => r.youtubeUrl,
+        chips: (r) => [r.isActive ? { label: 'Live', color: 'success' } : { label: 'Hidden' }],
+        defaults: { isActive: true },
+        fields: [
+            { name: 'title', label: 'Video title', type: 'text', required: true },
+            { name: 'youtubeUrl', label: 'YouTube link', type: 'text', required: true, placeholder: 'https://www.youtube.com/watch?v=…', help: 'Paste the normal YouTube link (watch, youtu.be or shorts).' },
+            { name: 'description', label: 'Short description', type: 'textarea', rows: 2 },
+            { name: 'isActive', label: 'Show on website', type: 'switch' },
+        ],
+    },
+
+    jobApplications: {
+        label: 'Applications',
+        singular: 'Application',
+        icon: InboxOutlinedIcon,
+        description: 'Career applications received from the Career page. Each one is also emailed to the career inbox with the resume attached.',
+        title: 'name',
+        subtitle: (r) => [r.jobTitle, r.email, r.phone].filter(Boolean).join(' · '),
+        chips: (r) => [r.isRead ? null : { label: 'New', color: 'success' }].filter(Boolean),
+        columns: [
+            { label: 'Resume', render: (r) => (r.resume ? <a href={r.resume} target="_blank" rel="noopener noreferrer">Open resume</a> : '—') },
+            { label: 'Received', render: (r) => fmtDate(r.createdAt) },
+        ],
+        filters: [{ name: 'isRead', label: 'Status', options: [['false', 'New'], ['true', 'Read']] }],
+        defaults: {},
+        readOnly: true,
+        fields: [
+            { name: 'jobTitle', label: 'Position applied for', type: 'view', half: true },
+            { name: 'name', label: 'Full name', type: 'view', half: true },
+            { name: 'email', label: 'Email', type: 'view', half: true },
+            { name: 'phone', label: 'Mobile number', type: 'view', half: true },
+            { name: 'address', label: 'Address', type: 'view' },
+            { name: 'coverLetter', label: 'Cover letter', type: 'view', multiline: true },
+            { name: 'resume', label: 'Resume', type: 'link', linkText: 'Open resume' },
+            { name: 'isRead', label: 'Marked as read', type: 'switch' },
         ],
     },
 };
@@ -268,7 +420,7 @@ export const NAV = [
     { href: '/admin', label: 'Dashboard', icon: DashboardOutlinedIcon, exact: true },
     { href: '/admin/messages', label: 'Messages', icon: MailOutlineIcon, badge: 'unread' },
     { section: 'Content' },
-    ...['banners', 'products', 'testimonials', 'reports', 'news', 'blogs', 'clients', 'faqs', 'jobs'].map((key) => ({
+    ...['banners', 'sectionImages', 'videos', 'projects', 'products', 'testimonials', 'catalogues', 'reports', 'news', 'blogs', 'clients', 'faqs', 'jobs', 'jobApplications'].map((key) => ({
         href: `/admin/${key}`,
         label: RESOURCES[key].label,
         icon: RESOURCES[key].icon,

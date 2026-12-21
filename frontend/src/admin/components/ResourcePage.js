@@ -99,26 +99,9 @@ export default function ResourcePage({ resourceKey, config }) {
     };
 
     /* ── Editor ── */
-    const openNew = () => {
-        setErrors({});
-        const values = { ...(config.defaults || {}) };
-        setEditor({ id: null, values, original: JSON.stringify(values) });
-    };
+    const openNew = () => router.push(`/admin/${resourceKey}/new`);
 
-    const openEdit = async (row) => {
-        setErrors({});
-        setLoadingRecord(true);
-        setEditor({ id: row.id, values: row, original: JSON.stringify(row) });
-        try {
-            const full = await api.get(`/api/admin/${resourceKey}/${row.id}`);
-            setEditor({ id: row.id, values: full, original: JSON.stringify(full) });
-        } catch (e) {
-            toast(e.message, 'error');
-            setEditor(null);
-        } finally {
-            setLoadingRecord(false);
-        }
-    };
+    const openEdit = (row) => router.push(`/admin/${resourceKey}/${row.id}`);
 
     const closeEditor = () => {
         if (editor && JSON.stringify(editor.values) !== editor.original) {
@@ -312,7 +295,7 @@ export default function ResourcePage({ resourceKey, config }) {
                                     <Stack direction="row" spacing={0.25} sx={{ flexShrink: 0, alignItems: 'center' }}>
                                         {statusField && (
                                             <Tooltip title={row[statusField] ? 'Visible on website — click to hide' : 'Hidden — click to show'}>
-                                                <Switch size="small" color="success" checked={Boolean(row[statusField])} onChange={() => toggleStatus(row)} inputProps={{ 'aria-label': 'Visible on website' }} />
+                                                <Switch size="small" color="success" checked={Boolean(row[statusField])} onChange={() => toggleStatus(row)} slotProps={{ input: { 'aria-label': 'Visible on website' } }} />
                                             </Tooltip>
                                         )}
                                         {viewUrl && (
@@ -336,49 +319,6 @@ export default function ResourcePage({ resourceKey, config }) {
                 )}
             </Box>
 
-            {/* Add / edit drawer */}
-            <Drawer
-                anchor="right"
-                open={Boolean(editor)}
-                onClose={closeEditor}
-                slotProps={{ paper: { sx: { width: { xs: '100%', md: config.drawerWidth || 640 }, bgcolor: A.bg } } }}
-            >
-                {editor && (
-                    <Box component="form" onSubmit={save} noValidate sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                        <Stack direction="row" sx={{ alignItems: 'center', px: 3, height: 68, bgcolor: 'white', borderBottom: `1px solid ${A.border}`, flexShrink: 0 }}>
-                            <Typography sx={{ fontWeight: 600, fontSize: '1.15rem', flex: 1 }} noWrap>
-                                {editor.id ? `Edit ${config.singular.toLowerCase()}` : `New ${config.singular.toLowerCase()}`}
-                            </Typography>
-                            <IconButton onClick={closeEditor} aria-label="Close"><CloseIcon /></IconButton>
-                        </Stack>
-
-                        <Box sx={{ flex: 1, overflowY: 'auto', p: { xs: 2, sm: 3 } }}>
-                            {loadingRecord ? (
-                                <Box sx={{ py: 10, display: 'flex', justifyContent: 'center' }}><CircularProgress sx={{ color: A.primary }} /></Box>
-                            ) : (
-                                <Box sx={{ ...cardSx, p: { xs: 2, sm: 3 } }}>
-                                    <ResourceForm config={config} values={editor.values} setValues={setValues} errors={errors} isNew={!editor.id} />
-                                </Box>
-                            )}
-                        </Box>
-
-                        <Stack direction="row" spacing={1.5} sx={{ px: 3, py: 2, bgcolor: 'white', borderTop: `1px solid ${A.border}`, justifyContent: 'flex-end', alignItems: 'center', flexShrink: 0 }}>
-                            {isDirty && <Typography sx={{ fontSize: '0.85rem', color: A.muted, mr: 'auto' }}>Unsaved changes</Typography>}
-                            <Button onClick={closeEditor} sx={{ textTransform: 'none' }}>Cancel</Button>
-                            <Button
-                                type="submit"
-                                variant="contained"
-                                disableElevation
-                                disabled={saving || loadingRecord}
-                                startIcon={saving ? <CircularProgress size={16} color="inherit" /> : null}
-                                sx={{ bgcolor: A.primary, borderRadius: '10px', textTransform: 'none', px: 3, '&:hover': { bgcolor: '#12632f' } }}
-                            >
-                                {saving ? 'Saving…' : editor.id ? 'Save changes' : `Create ${config.singular.toLowerCase()}`}
-                            </Button>
-                        </Stack>
-                    </Box>
-                )}
-            </Drawer>
 
             <ConfirmDialog
                 open={Boolean(toDelete)}

@@ -4,21 +4,17 @@ import { Box, Container, TableContainer, Grid, Stack, Table, TableBody, TableCel
 import theme from '@/theme/theme';
 import ProductFAQ from '@/components/ui/ProductFAQ';
 
-import blockProduct from '../../../../public/server/pMash.png';
 
-import icon1 from '../../../../public/server/mashIcon/icon1.png';
-import icon2 from '../../../../public/server/mashIcon/icon2.png';
-import icon3 from '../../../../public/server/mashIcon/icon3.png';
-import icon4 from '../../../../public/server/mashIcon/icon4.png';
 
-export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productName = null }) {
+import SpecTable from '@/components/ui/SpecTable';
+export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, cmsSpecs = null, productName = null, productImage = null }) {
 
     const [featureHover, setFeatureHover] = useState(null);
 
     const powerMeshData = {
         id: 1,
-        name: "Power Mesh",
-        img_url: blockProduct.src
+        name: "Power-Mash",
+        img_url: productImage
     };
 
     const defaultPowerMeshFeatures = [
@@ -26,25 +22,25 @@ export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productN
             id: 1,
             title: "Crack Control",
             description: "Minimizes shrinkage and settlement cracks at joints.",
-            icon: icon1.src,
+            icon: null,
         },
         {
             id: 2,
             title: "Strong Bonding",
             description: "Improves tensile strength across masonry interfaces.",
-            icon: icon2.src,
+            icon: null,
         },
         {
             id: 3,
             title: "Easy to Apply",
             description: "Lightweight, flexible, and cuts easily to size.",
-            icon: icon3.src,
+            icon: null,
         },
         {
             id: 4,
             title: "Multipurpose Use",
             description: "Suitable for walls, beams, lintels, and door/window joints.",
-            icon: icon4.src,
+            icon: null,
         },
     ];
 
@@ -68,15 +64,15 @@ export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productN
             <Box sx={{ py: 5, px: 5 }}>
                 <Grid container spacing={10}>
                     <Grid size={{ xs: 12, sm: 6, md: 5 }}>
-                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: `url(${powerMeshData.img_url})`, backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
+                        <Box sx={{ position: "relative", width: "100%", height: '100%', backgroundImage: powerMeshData.img_url ? `url(${powerMeshData.img_url})` : 'none', backgroundSize: 'contain', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></Box>
                     </Grid>
 
                     <Grid size={{ xs: 12, sm: 6, md: 7 }}>
-                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Power Mesh"}</Typography>
+                        <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550' }}>{"Power-Mash"}</Typography>
                         <Typography sx={{ fontSize: '1.5rem', mb: 3, color: theme.palette.primary.text, fontWeight: '450' }}>Invisible Structural Reinforcement & Crack Protection</Typography>
 
                         <Typography sx={{ fontSize: '1.1rem', mb: 3, color: theme.palette.primary.text, textAlign: 'justify', whiteSpace: 'pre-line', fontWeight: '400' }}>
-                            {`Great Wall Power Mesh delivers invisible structural strength that protects your walls against cracks, vibrations, and structural shifts. By distributing mechanical loads evenly across masonry joints, it ensures your building remains flawless for generations.`}
+                            {`Great Wall Power-Mash delivers invisible structural strength that protects your walls against cracks, vibrations, and structural shifts. By distributing mechanical loads evenly across masonry joints, it ensures your building remains flawless for generations.`}
                         </Typography>
 
                         <Typography sx={{ fontSize: '1.1rem', mb: 3, color: theme.palette.primary.text, whiteSpace: 'pre-line', fontWeight: '400' }}>
@@ -126,7 +122,7 @@ export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productN
                                         alignItems: 'center',
                                     }}
                                 >
-                                    <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px' }} />
+                                    {feature.icon && <Box component="img" src={feature.icon} alt={feature.title} sx={{ width: '60px', height: '60px' }} />}
                                     <Box sx={{ width: '100%' }}>
                                         <Typography variant='h6' sx={{ fontWeight: '550' }}>
                                             {feature.title}
@@ -165,124 +161,7 @@ export default function PowerMesh({ cmsFeatures = null, cmsFaqs = null, productN
     </Typography>
 
     <Container maxWidth="lg">
-        <Box
-            sx={{
-                backgroundColor: 'white',
-                p: { xs: 1.5, sm: 3, md: 5 },
-                borderRadius: 2,
-                boxShadow: 3
-            }}
-        >
-            <TableContainer
-                sx={{
-                    border: `1px solid ${theme.palette.divider}`,
-                    borderRadius: 2,
-                    overflowX: 'auto'
-                }}
-            >
-                <Table
-                    aria-label="technical-specification-table"
-                    sx={{
-                        minWidth: { xs: 450, sm: 550 },
-                        width: '100%'
-                    }}
-                >
-                    <TableHead>
-                        <TableRow
-                            sx={{
-                                bgcolor: theme.palette.action.hover
-                            }}
-                        >
-                            <TableCell align="left" sx={{ width: '50%' }}>
-                                <Typography
-                                    sx={{
-                                        fontWeight: 700,
-                                        fontSize: {
-                                            xs: '0.85rem',
-                                            sm: '1.1rem'
-                                        }
-                                    }}
-                                >
-                                    PARAMETERS
-                                </Typography>
-                            </TableCell>
-
-                            <TableCell align="left">
-                                <Typography
-                                    sx={{
-                                        fontWeight: 700,
-                                        fontSize: {
-                                            xs: '0.85rem',
-                                            sm: '1.1rem'
-                                        }
-                                    }}
-                                >
-                                    SPECIFICATIONS
-                                </Typography>
-                            </TableCell>
-                        </TableRow>
-                    </TableHead>
-
-                    <TableBody>
-                        {technicalSpecs.map((spec) => (
-                            <TableRow
-                                key={spec.id}
-                                sx={{
-                                    '&:last-child td': {
-                                        borderBottom: 0
-                                    },
-                                    '&:hover': {
-                                        bgcolor: theme.palette.action.hover
-                                    }
-                                }}
-                            >
-                                <TableCell
-                                    align="left"
-                                    sx={{
-                                        py: { xs: 1.5, sm: 2 }
-                                    }}
-                                >
-                                    <Typography
-                                        sx={{
-                                            fontSize: {
-                                                xs: '0.85rem',
-                                                sm: '1rem',
-                                                md: '1.2rem'
-                                            },
-                                            fontWeight: 450
-                                        }}
-                                    >
-                                        {spec.parameter}
-                                    </Typography>
-                                </TableCell>
-
-                                <TableCell
-                                    align="left"
-                                    sx={{
-                                        py: { xs: 1.5, sm: 2 }
-                                    }}
-                                >
-                                    <Typography
-                                        sx={{
-                                            fontSize: {
-                                                xs: '0.85rem',
-                                                sm: '1rem',
-                                                md: '1.2rem'
-                                            },
-                                            fontWeight: 450,
-                                            color: theme.palette.secondary.light,
-                                            overflowWrap: 'anywhere'
-                                        }}
-                                    >
-                                        {spec.value}
-                                    </Typography>
-                                </TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </TableContainer>
-        </Box>
+        <SpecTable rows={cmsSpecs || []} />
     </Container>
 </Box>
 

@@ -32,11 +32,11 @@ const NonStopCarousel = ({ children, itemName }) => {
                     },
                     768: {
                         slidesPerView: 5,
-                        spaceBetween: 30
+                        spaceBetween: 20
                     },
                     1024: {
                         slidesPerView: 8,
-                        spaceBetween: 30
+                        spaceBetween: 20
                     }} : {};
 
 

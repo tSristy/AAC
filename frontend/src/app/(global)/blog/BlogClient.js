@@ -13,7 +13,7 @@ export default function BlogClient({ posts: cmsPosts = null }) {
     const posts = allPosts;
 
     return (
-        <Box sx={{ bgcolor: 'white', color: theme.palette.primary.text, minHeight: '100vh', pt: { xs: 8, md: 10 } }}>
+        <Box sx={{ bgcolor: 'white', color: theme.palette.primary.text, minHeight: '100vh', py: { xs: 8, md: 10 } }}>
             <Box py={6}>
                 <Container maxWidth="lg">
                     <Typography
@@ -64,7 +64,7 @@ export default function BlogClient({ posts: cmsPosts = null }) {
                                                 src={post.image}
                                                 alt=""
                                                 loading="lazy"
-                                                sx={{ width: '100%', height: '100%', objectFit: 'contain', p: 2, display: 'block' }}
+                                                sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                                             />
                                         )}
                                     </Box>

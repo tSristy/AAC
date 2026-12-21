@@ -20,11 +20,20 @@ const Banner = sequelize.define('Banner', {
     title: { type: DataTypes.STRING(200), allowNull: false },
     subtitle: str(300),
     image: { type: DataTypes.STRING(500), allowNull: false },
+    video: str(500), // optional uploaded video (mp4/webm); plays muted + autoplay instead of the image
     buttonText: str(60),
     buttonLink: str(300),
     sortOrder: order(),
     isActive: bool(true),
 }, { tableName: 'banners' });
+
+/* ── Section images (Electric, Who We Are, About banner) ── */
+const SectionImage = sequelize.define('SectionImage', {
+    section: { type: DataTypes.ENUM('electric', 'whoWeAre', 'aboutBanner'), allowNull: false },
+    title: str(200),
+    image: { type: DataTypes.STRING(500), allowNull: false },
+    isActive: bool(true),
+}, { tableName: 'section_images' });
 
 /* ── Products ─────────────────────────────────────────── */
 const Product = sequelize.define('Product', {
@@ -57,6 +66,16 @@ const ProductFeature = sequelize.define('ProductFeature', {
 Product.hasMany(ProductFeature, { as: 'features', foreignKey: 'productId', onDelete: 'CASCADE' });
 ProductFeature.belongsTo(Product, { foreignKey: 'productId' });
 
+/* ── Technical specifications: one row per product parameter ── */
+const TechSpec = sequelize.define('TechSpec', {
+    param: { type: DataTypes.STRING(200), allowNull: false },
+    value: { type: DataTypes.STRING(300), allowNull: false },
+    sortOrder: order(),
+}, { tableName: 'tech_specs' });
+
+Product.hasMany(TechSpec, { as: 'specs', foreignKey: 'productId', onDelete: 'CASCADE' });
+TechSpec.belongsTo(Product, { as: 'product', foreignKey: 'productId' });
+
 /* ── Testimonials ─────────────────────────────────────── */
 const Testimonial = sequelize.define('Testimonial', {
     name: { type: DataTypes.STRING(120), allowNull: false },
@@ -79,6 +98,17 @@ const TestReport = sequelize.define('TestReport', {
     sortOrder: order(),
     isActive: bool(true),
 }, { tableName: 'test_reports' });
+
+/* Product catalogues: PDF + cover image, shown on the Catalogue page */
+const Catalogue = sequelize.define('Catalogue', {
+    title: { type: DataTypes.STRING(200), allowNull: false },
+    productName: str(150),
+    description: txt(),
+    cover: str(500),
+    file: { type: DataTypes.STRING(500), allowNull: false },
+    sortOrder: order(),
+    isActive: bool(true),
+}, { tableName: 'catalogues' });
 
 /* ── News, events & articles ──────────────────────────── */
 const News = sequelize.define('News', {
@@ -144,10 +174,45 @@ const Job = sequelize.define('Job', {
     summary: str(500),
     description: longTxt(),
     applyLink: str(500), // external application link (Google Form, bdjobs, LinkedIn…)
-    acceptingApplications: bool(true),
+    acceptingApplications: bool(true), // "Submit" option: on = the form is shown, off = remarks are shown instead
+    applicationRemarks: txt(), // shown on the career page when applications are closed
     sortOrder: order(),
     isActive: bool(true),
 }, { tableName: 'jobs' });
+
+/* ── Job applications (career form submissions) ───────── */
+const JobApplication = sequelize.define('JobApplication', {
+    jobId: { type: DataTypes.INTEGER, allowNull: true },
+    jobTitle: str(200),
+    name: { type: DataTypes.STRING(120), allowNull: false },
+    email: { type: DataTypes.STRING(160), allowNull: false },
+    phone: str(40),
+    address: str(300),
+    coverLetter: txt(),
+    resume: { type: DataTypes.STRING(500), allowNull: false },
+    ip: str(64),
+    isRead: bool(false),
+}, { tableName: 'job_applications', indexes: [{ fields: ['created_at'] }] });
+
+/* ── Projects (Project page, grouped by category) ─────── */
+const Project = sequelize.define('Project', {
+    title: { type: DataTypes.STRING(200), allowNull: false },
+    category: { type: DataTypes.ENUM('government', 'industrial', 'developer', 'personal'), allowNull: false, defaultValue: 'developer' },
+    location: str(200),
+    clients: str(300),
+    projectDate: { type: DataTypes.DATEONLY, allowNull: true },
+    image: str(500),
+    sortOrder: order(),
+    isActive: bool(true),
+}, { tableName: 'projects' });
+
+/* ── Videos (YouTube, shown on the homepage gallery) ──── */
+const Video = sequelize.define('Video', {
+    title: { type: DataTypes.STRING(200), allowNull: false },
+    youtubeUrl: { type: DataTypes.STRING(300), allowNull: false },
+    description: str(300),
+    isActive: bool(true),
+}, { tableName: 'videos' });
 
 /* ── Contact messages ─────────────────────────────────── */
 const ContactMessage = sequelize.define('ContactMessage', {
@@ -165,14 +230,20 @@ module.exports = {
     sequelize,
     Admin,
     Banner,
+    SectionImage,
     Product,
     ProductFeature,
     Testimonial,
     TestReport,
+    Catalogue,
     News,
     Blog,
     Client,
     Faq,
     Job,
+    JobApplication,
+    Project,
+    TechSpec,
+    Video,
     ContactMessage,
 };

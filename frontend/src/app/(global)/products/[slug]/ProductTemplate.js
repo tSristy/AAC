@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Box, Grid, Stack, Typography } from '@mui/material';
 import theme from '@/theme/theme';
 import ProductFAQ from '@/components/ui/ProductFAQ';
+import SpecTable from '@/components/ui/SpecTable';
 
 export default function ProductTemplate({ product }) {
     const [featureHover, setFeatureHover] = useState(null);
@@ -109,6 +110,16 @@ export default function ProductTemplate({ product }) {
                             );
                         })}
                     </Grid>
+                </Box>
+            )}
+
+            {/* Technical specifications (admin → Technical Specs) */}
+            {(product.specs || []).length > 0 && (
+                <Box sx={{ py: 5, px: { xs: 2, sm: 2, md: 10 } }}>
+                    <Typography variant="h3" sx={{ mb: 4, color: theme.palette.secondary.text, fontWeight: '550', textAlign: 'center', fontSize: { xs: '2rem', md: '3rem' } }}>
+                        Technical Specifications
+                    </Typography>
+                    <SpecTable rows={product.specs} />
                 </Box>
             )}
 

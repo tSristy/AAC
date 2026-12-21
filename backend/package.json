@@ -13,6 +13,8 @@
     "dev": "node --watch server.js",
     "db:sync": "node scripts/sync.js",
     "db:seed": "node scripts/seed.js",
+    "db:specs": "node scripts/seed-tech-specs.js",
+    "db:projects": "node scripts/seed-projects.js",
     "admin:create": "node scripts/create-admin.js"
   },
   "dependencies": {
@@ -27,6 +29,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "mysql2": "^3.24.6",
+    "nodemailer": "^6.10.1",
     "sanitize-html": "^2.18.2",
     "sequelize": "^6.37.8",
     "sharp": "^0.35.5"

@@ -109,6 +109,39 @@ export function ImageField({ label, value, onChange, preset = 'large', aspect = 
     );
 }
 
+// Video upload (MP4 or WebM, max 50 MB). Shown on the homepage banner: muted, autoplay, loop.
+export function VideoField({ label, value, onChange, help, error, required }) {
+    const { busy, error: upErr, info, upload } = useUpload('video', 'large', onChange);
+    const name = value ? decodeURIComponent(value.split('/').pop()) : '';
+    return (
+        <Box>
+            <Typography sx={{ fontSize: '0.85rem', fontWeight: 500, mb: 0.75, color: A.text }}>{label}{required && ' *'}</Typography>
+            <DropZone onFile={upload} accept="video/mp4,video/webm" disabled={busy} sx={{ p: value ? 1 : 2 }}>
+                {value ? (
+                    <Box component="video" src={value} muted controls playsInline preload="metadata" sx={{ width: '100%', maxHeight: 220, display: 'block', borderRadius: '8px', bgcolor: '#000' }} />
+                ) : (
+                    <Stack sx={{ alignItems: 'center', color: A.muted, py: 2 }} spacing={0.5}>
+                        {busy ? <CircularProgress size={22} sx={{ color: A.primary }} /> : <CloudUploadOutlinedIcon />}
+                        <Typography variant="body2">Click or drop an MP4 / WebM video here</Typography>
+                    </Stack>
+                )}
+            </DropZone>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 0.5 }}>
+                <Typography variant="caption" color="text.secondary" noWrap sx={{ flex: 1 }}>{value ? `${name} · click the box to replace` : 'MP4 or WebM, max 50 MB'}</Typography>
+                {value && (
+                    <Tooltip title="Remove video">
+                        <IconButton size="small" onClick={() => onChange(null)} aria-label="Remove video"><DeleteOutlinedIcon fontSize="small" /></IconButton>
+                    </Tooltip>
+                )}
+            </Stack>
+            {busy && <FormHelperText>Uploading…</FormHelperText>}
+            {info && <FormHelperText sx={{ color: A.primary }}>{info}</FormHelperText>}
+            {(upErr || error) && <FormHelperText error>{upErr || error}</FormHelperText>}
+            {help && !upErr && !error && <FormHelperText>{help}</FormHelperText>}
+        </Box>
+    );
+}
+
 export function PdfField({ label, value, onChange, help, error, required }) {
     const { busy, error: upErr, info, upload } = useUpload('pdf', 'large', onChange);
     const name = value ? decodeURIComponent(value.split('/').pop()) : '';

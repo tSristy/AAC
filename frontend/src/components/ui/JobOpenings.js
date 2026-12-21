@@ -21,7 +21,7 @@ function Meta({ icon, children }) {
     );
 }
 
-function JobCard({ job }) {
+function JobCard({ job, onApply }) {
     const [open, setOpen] = useState(false);
     const closed = !job.acceptingApplications;
 
@@ -68,11 +68,16 @@ function JobCard({ job }) {
                                     Apply now
                                 </Button>
                             ) : (
-                                <Button variant="contained" disableElevation href="#apply" sx={{ borderRadius: 20, textTransform: 'none', px: 3 }}>
-                                    Apply below
+                                <Button variant="contained" disableElevation onClick={() => onApply?.(job)} href="#apply" sx={{ borderRadius: 20, textTransform: 'none', px: 3 }}>
+                                    Apply for this role
                                 </Button>
                             )}
                         </Box>
+                    )}
+
+                    {/* Admin remarks are shown when applications are closed */}
+                    {closed && job.applicationRemarks && (
+                        <Typography sx={{ mt: 2, color: theme.palette.primary.text, whiteSpace: 'pre-line' }}>{job.applicationRemarks}</Typography>
                     )}
                 </Box>
             </Collapse>
@@ -80,7 +85,7 @@ function JobCard({ job }) {
     );
 }
 
-export default function JobOpenings({ jobs }) {
+export default function JobOpenings({ jobs, onApply }) {
     if (!jobs) return null; // CMS unavailable – keep the page as it was
     return (
         <Box sx={{ pt: { xs: 12, md: 15 }, pb: 2, px: { xs: 2, sm: 0 }, fontFamily: theme.typography.fontFamily }}>
@@ -89,10 +94,10 @@ export default function JobOpenings({ jobs }) {
                     Current Openings
                 </Typography>
                 <Typography sx={{ textAlign: 'center', color: '#666', mb: 4 }}>
-                    {jobs.length ? 'Find a role that fits you and grow with Great Wall.' : 'There are no open positions right now. You can still send us your CV below.'}
+                    {jobs.length ? 'Find a role that fits you and grow with Great Wall.' : 'There are no open positions right now.'}
                 </Typography>
                 <Stack spacing={2}>
-                    {jobs.map((job) => <JobCard key={job.id} job={job} />)}
+                    {jobs.map((job) => <JobCard key={job.id} job={job} onApply={onApply} />)}
                 </Stack>
             </Container>
         </Box>
