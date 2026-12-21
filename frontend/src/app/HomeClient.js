@@ -14,7 +14,7 @@ import NonStopCarousel from "@/components/ui/NonStopCarousel";
 import SliderCarousel from "@/components/ui/SliderCarousel";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { SOCIAL } from "@/data/site";
-import { formatDisplayDate, avatarFor } from "@/lib/format";
+import { formatDisplayDate } from "@/lib/format";
 
 /* ------------------------------------------------------------------ */
 /* Shared responsive values (used across sections)                     */
@@ -87,17 +87,10 @@ export default function Home({ cms = null }) {
       : null
   })) : defaultHeroSection;
 
-  const [defaultProductList] = useState([
-    { id: 1, name: "AAC Blocks", img_url: null, hover_img_url: null, url: '/aac-blocks' },
-    { id: 2, name: "AAC Panels", img_url: null, hover_img_url: null, url: '/aac-panels' },
-    { id: 3, name: "Block-Fix Adhesive", img_url: null, hover_img_url: null, url: '/block-fix-adhesive' },
-    { id: 4, name: "Power-Mash", img_url: null, hover_img_url: null, url: '/power-mash' }
-  ]);
-
   // Products marked "Show on homepage" in the admin
   const productList = cms?.products
     ? cms.products.map((p) => ({ id: p.id, name: p.name, img_url: p.cardImage, hover_img_url: p.cardHoverImage || p.cardImage, url: p.url }))
-    : defaultProductList;
+    : [];
 
   // Section photos uploaded in admin (Section images); null = no photo shown
   const sectionImg = (key) => cms?.sectionImages?.find((s) => s.section === key)?.image || null;
@@ -137,73 +130,17 @@ export default function Home({ cms = null }) {
     }
   ]
 
-  const defaultTestimonialList = [
-    {
-      id: 1,
-      name: "MD NUR NABI MEHEDI",
-      position: "CEO, ABC Construction",
-      testimonial: "Great Wall AAC Blocks have transformed our construction projects. Their durability and energy efficiency have significantly improved our building quality, and our clients are thrilled with the results.",
-      logo: "https://img.magnific.com/free-photo/young-bearded-man-with-striped-shirt_273609-5677.jpg?w=360"
-    },
-    {
-      id: 2,
-      name: "Jane Smith",
-      position: "Project Manager, XYZ Builders",
-      testimonial: "We have been using Great Wall AAC Blocks for several projects now, and the feedback from our clients has been overwhelmingly positive. The blocks are easy to work with, and the finished buildings are not only strong but also more comfortable for occupants.",
-      logo: "https://d113wk4ga3f0l0.cloudfront.net/c?o=eJyVkE9rwzAMxb-LYLfGTpOmS3LtoTA6Bu1hR2MSNXHzx8ZyEpbS7z4HyrIdJ9DhPQn0e7oD6cEWKAbbQg61c4ZyzilmspOz7uVErNAd981aVdWOnC4apjpZIbHBtFqWxIzV5VA4pXveYamkUA47YSyOCif67SWv2TaO-XYf7XbhPs22wflSSbwd3j_e5vMwH6fPutClPDU8XCoSp0ugCt0HYcpupoINNPjlSa_J9RpnXk6qdDXkaRZuoMYF8Sk8stHkr0J-h__Fk0To_sSapEPbSdsQX_fEj8tMX60skCQvsNI8ZalItyMKg_7fvfejZAMWSc0oKitH5ZZcBz9CC4_HN4sgja0=&s=98449b61c298785137ccf2cf8e23077d443b96a5"
-    },
-    {
-      id: 3,
-      name: "Michael Johnson",
-      position: "Architect, DesignPro",
-      testimonial: "As an architect, I appreciate the versatility and sustainability of Great Wall AAC Blocks. They allow for creative designs while also contributing to environmentally responsible construction practices.",
-      logo: "https://d113wk4ga3f0l0.cloudfront.net/c?o=eJyVkE9rwzAMxb-LYLfGTpOmS3LtoTA6Bu1hR2MSNXHzx8ZyEpbS7z4HyrIdJ9DhPQn0e7oD6cEWKAbbQg61c4ZyzilmspOz7uVErNAd981aVdWOnC4apjpZIbHBtFqWxIzV5VA4pXveYamkUA47YSyOCif67SWv2TaO-XYf7XbhPs22wflSSbwd3j_e5vMwH6fPutClPDU8XCoSp0ugCt0HYcpupoINNPjlSa_J9RpnXk6qdDXkaRZuoMYF8Sk8stHkr0J-h__Fk0To_sSapEPbSdsQX_fEj8tMX60skCQvsNI8ZalItyMKg_7fvfejZAMWSc0oKitH5ZZcBz9CC4_HN4sgja0=&s=98449b61c298785137ccf2cf8e23077d443b96a5"
-    }
-  ]
-
   const testimonialList = cms?.testimonials
-    ? cms.testimonials.map((t) => ({ id: t.id, name: t.name, position: t.position, testimonial: t.message, logo: t.photo || avatarFor(t.name) }))
-    : defaultTestimonialList;
-
-  const defaultEventList = [
-    {
-      id: 1,
-      title: "World Habitat Day 2026",
-      date: "2026",
-      location: "Agargaon, Dhaka Bangladesh",
-      featured_image: null
-    },
-    {
-      id: 2,
-      title: "Great Wall AAC Blocks & Panels at IAB Fair 2026",
-      date: "2026",
-      location: "IAB Fair Dhaka, Bangladesh",
-      featured_image: null
-    }
-  ]
+    ? cms.testimonials.map((t) => ({ id: t.id, name: t.name, position: t.position, testimonial: t.message, logo: t.photo || null }))
+    : [];
 
   const eventList = cms?.news
     ? cms.news.map((n) => ({ id: n.id, slug: n.slug, title: n.title, date: n.dateText || formatDisplayDate(n.publishedAt), location: n.location, summary: n.excerpt, featured_image: n.featuredImage }))
-    : defaultEventList;
-
-  const [defaultClientList] = useState([
-    { id: 1, title: "Client 1", featured_image: null },
-    { id: 2, title: "Client 2", featured_image: null },
-    { id: 4, title: "Client 4", featured_image: null },
-    { id: 5, title: "Client 5", featured_image: null },
-    { id: 6, title: "Client 6", featured_image: null },
-    { id: 7, title: "Client 7", featured_image: null },
-    { id: 8, title: "Client 8", featured_image: null },
-    { id: 9, title: "Client 9", featured_image: null },
-    { id: 10, title: "Client 10", featured_image: null },
-    { id: 11, title: "Client 11", featured_image: null },
-    { id: 12, title: "Client 12", featured_image: null },
-    { id: 13, title: "Client 13", featured_image: null }
-  ]);
+    : [];
 
   const clientList = cms?.clients
     ? cms.clients.map((c) => ({ id: c.id, title: c.name, featured_image: c.logo }))
-    : defaultClientList;
+    : [];
 
   // Accepts a full YouTube link (watch, youtu.be, shorts, embed) or a bare 11-character video ID
   const youtubeIdFrom = (value) => {
@@ -430,11 +367,11 @@ export default function Home({ cms = null }) {
 
 
       {/* Video Gallery – latest 5 videos from the admin (Videos); built-in slides if the CMS can't be reached */}
-      {(!cms || videoSlides.length > 0) && (
+      {videoSlides.length > 0 && (
       <Box sx={{ py: { xs: 5, md: 10 } }}>
         <Typography variant='h3' sx={{ mb: 3, color: theme.palette.secondary.text, fontWeight: '550', textAlign: 'center', ...sectionTitleSx }}>Video Gallery</Typography>
 
-        {cms ? <SliderCarousel slides={videoSlides} /> : <SliderCarousel />}
+        <SliderCarousel slides={videoSlides} />
 
         <Box sx={{ textAlign: 'center', mt: { xs: 3, md: 5 } }}>
           <Button
@@ -481,7 +418,7 @@ export default function Home({ cms = null }) {
                   <Typography sx={{ mt: 2, fontSize: { xs: '1rem', md: '1.1rem' }, color: theme.palette.primary.text }}>{testimonial.testimonial.substring(0, 200)}...</Typography>
                   <Divider sx={{ my: 2 }} />
                   <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-                    <img src={testimonial.logo} alt={testimonial.name} style={{ width: '50px', height: '50px', borderRadius: '50%', flexShrink: 0, objectFit: 'cover' }} />
+                    {testimonial.logo && <img src={testimonial.logo} alt={testimonial.name} style={{ width: '50px', height: '50px', borderRadius: '50%', flexShrink: 0, objectFit: 'cover' }} />}
                     <Box>
                       <Typography variant='h6' sx={{ color: theme.palette.primary.text, textAlign: 'left', fontSize: { xs: '1rem', md: '1.25rem' } }}>{testimonial.name}</Typography>
                       <Typography sx={{ fontSize: '0.9rem', color: '#666' }}>{testimonial.position}</Typography>

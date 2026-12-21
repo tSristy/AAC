@@ -8,27 +8,6 @@ const SCALE = [1, 0.8, 0.6]; // card size relative to center
 const DIM = [0, 0.35, 0.6]; // dark overlay opacity
 
 // Slides populated using real video references from @GreatWallAACBlocksandPanels
-const DEFAULT_SLIDES = [
-  { 
-    id: 1, 
-    title: 'Heavy-Duty AAC Block Compressive Strength Teaser', 
-    youtubeId: 'sfCsOgb09p8', 
-    description: 'Witness the robust structural compressive strength and durability testing.'
-  },
-  { 
-    id: 2, 
-    title: 'Great Wall AAC Block & Panels Demo', 
-    youtubeId: 'rog8tqlRj1Q', // Replace with specific video ID if separate
-    description: 'An overview demonstration of modern green construction solutions and smart building materials.'
-  },
-  { 
-    id: 3, 
-    title: 'Eco-Friendly & Sustainable Construction', 
-    youtubeId: 'W9veP_Fw7OA', // Fallback custom visual if needed
-    description: 'Building smarter and living better with next-generation lightweight blocks.'
-  },
-];
-
 function ChevronIcon({ dir }) {
   return (
     <Box component="svg" viewBox="0 0 24 48" sx={{ width: 28, height: 56, display: 'block' }} aria-hidden>
@@ -45,7 +24,7 @@ function ChevronIcon({ dir }) {
 }
 
 export default function SliderCarousel({
-  slides = DEFAULT_SLIDES,
+  slides = [],
   background = '#161e2b',
   initialIndex = 0,
   autoPlay = true,   // slides advance on their own
